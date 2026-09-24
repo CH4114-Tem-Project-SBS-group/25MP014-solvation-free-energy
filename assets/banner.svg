@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Solvation Free Energy">
+  <rect width="1200" height="280" fill="#EADFC9"/>
+  <rect width="1200" height="6" fill="#28407D"/>
+  <g fill="none" stroke="#28407D" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M84 58 119.5 79 119.5 121 84 142 48.5 121 48.5 79Z"/>
+    <path d="M106.6 100 95.3 80.3 72.7 80.3 61.4 100 72.7 119.7 95.3 119.7Z"/>
+  </g>
+  <circle cx="84" cy="100" r="9.2" fill="#E76051"/>
+  <text x="168" y="84" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19" letter-spacing="5" fill="#E76051">25MP034</text>
+  <text x="168" y="148" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="52.0" font-weight="700" fill="#28407D">Solvation Free Energy</text>
+  <text x="170" y="192" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" letter-spacing="3" fill="#5B5B5B">CH4114 · COMPUTATIONAL PHYSICS · PROJECT REGISTER</text>
+  <path d="M168 218 H1130" stroke="#A7A7A7" stroke-width="2" stroke-dasharray="5 7"/>
+</svg>

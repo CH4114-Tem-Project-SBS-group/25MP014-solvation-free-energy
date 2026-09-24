@@ -1,0 +1,56 @@
+# --- Simulation / calculation output ---
+*.log
+*.out
+*.err
+*.xtc
+*.trr
+*.edr
+*.gro
+*.cpt
+*.dcd
+*.lammpstrj
+*.dump
+*.traj
+*.xyz
+o2p*
+XDATCAR
+CHGCAR
+WAVECAR
+vasprun.xml
+OUTCAR
+*.wfn
+*.save/
+*.restart
+*.data
+*.rst
+*.nc
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+*.egg-info/
+
+# --- Data (keep small, curated files only) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- Results (regenerate, do not commit heavy artefacts) ---
+results/figures/*
+results/tables/*
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

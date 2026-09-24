@@ -1,0 +1,21 @@
+name: ch4114
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - nglview
+  - mdanalysis
+  - jupyterlab
+  - ipykernel
+  # Add the simulation engine used by this project, e.g.:
+  # - lammps
+  # - gromacs
+  # - openmm
+# For ML potentials (advanced challenge), consider a separate environment:
+#   - pytorch / jax
+#   - mace-torch / nequip / deepmd-kit (as appropriate)

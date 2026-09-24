@@ -1,0 +1,19 @@
+name: repo-hygiene
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check required scaffold files
+        run: |
+          set -e
+          for f in README.md ACCESS.md environment.yml docs/problem-statement.md docs/methodology.md; do
+            if [ ! -f "$f" ]; then echo "Missing $f"; exit 1; fi
+          done
+          echo "Scaffold OK"
