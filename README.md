@@ -4,9 +4,9 @@
 
 # Solvation Free Energy
 
-**`25MP034`** · Free-Energy Calculations · Solvation
+**`25MP014`** · Free-Energy Calculations · Solvation
 
-![Roll](https://img.shields.io/badge/roll-25MP034-28407D?style=flat-square) ![Private](https://img.shields.io/badge/visibility-private-E76051?style=flat-square) ![Status](https://img.shields.io/badge/status-scoping-A19D94?style=flat-square)
+![Roll](https://img.shields.io/badge/roll-25MP014-28407D?style=flat-square) ![Private](https://img.shields.io/badge/visibility-private-E76051?style=flat-square) ![Status](https://img.shields.io/badge/status-scoping-A19D94?style=flat-square)
 
 _Free-energy, polarity and structural order parameters for a solute in solution._
 
@@ -74,7 +74,7 @@ Train a machine-learning potential independently, or apply an existing ML potent
 ## Repository Structure
 
 ```
-25MP034-solvation-free-energy/
+25MP014-solvation-free-energy/
 ├── README.md                 # this file
 ├── ACCESS.md                 # access + contribution model
 ├── environment.yml           # reproducible software environment
@@ -93,5 +93,5 @@ read, clone and discuss the work; write access is reserved for the project owner
 and the organisation maintainer. See [ACCESS.md](ACCESS.md) for details.
 
 <div align="center">
-<sub>CH4114 · SBS Group · 25MP034</sub>
+<sub>CH4114 · SBS Group · 25MP014</sub>
 </div>
