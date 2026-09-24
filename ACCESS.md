@@ -2,7 +2,7 @@
 
 **Repository:** `CH4114-Tem-Project-SBS-group/25MP014-solvation-free-energy`
 **Visibility:** Private
-**Owner:** project owner (write) · **Maintainer:** group maintainer (admin)
+**Owner:** project owner (admin) · **Maintainer:** group maintainer (admin)
 
 ## Who can do what
 
