@@ -1,4 +1,5 @@
 # --- Simulation / calculation output ---
+runs/
 *.log
 *.out
 *.err

@@ -8,14 +8,13 @@ dependencies:
   - scipy
   - pandas
   - matplotlib
+  - ase
   - nglview
   - mdanalysis
   - jupyterlab
   - ipykernel
-  # Add the simulation engine used by this project, e.g.:
+  # Simulation engine for the silica workflow. The build must include REAXFF.
   # - lammps
-  # - gromacs
-  # - openmm
 # For ML potentials (advanced challenge), consider a separate environment:
 #   - pytorch / jax
 #   - mace-torch / nequip / deepmd-kit (as appropriate)
