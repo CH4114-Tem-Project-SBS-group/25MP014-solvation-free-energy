@@ -1,0 +1,115 @@
+{
+  "note": "structural order parameters (coordination numbers); NOT free energy; FF unvalidated",
+  "conditions": [
+    {
+      "condition": "cond00_purewater",
+      "status": "ok",
+      "si_o_cn": 4.0,
+      "si_si_cn": 2.989,
+      "oo_cn": 11.35,
+      "oh_cn": 6.592,
+      "frames_used": 3,
+      "note": ""
+    },
+    {
+      "condition": "cond01_EtOH1H2O9",
+      "status": "ok",
+      "si_o_cn": 3.839,
+      "si_si_cn": 2.897,
+      "oo_cn": 6.87,
+      "oh_cn": 2.535,
+      "frames_used": 3,
+      "note": ""
+    },
+    {
+      "condition": "cond02_EtOH2H2O8",
+      "status": "ok",
+      "si_o_cn": 3.586,
+      "si_si_cn": 2.621,
+      "oo_cn": 7.027,
+      "oh_cn": 2.684,
+      "frames_used": 3,
+      "note": ""
+    },
+    {
+      "condition": "cond03_EtOH3H2O7",
+      "status": "ok",
+      "si_o_cn": 3.138,
+      "si_si_cn": 2.138,
+      "oo_cn": 6.182,
+      "oh_cn": 2.492,
+      "frames_used": 3,
+      "note": ""
+    },
+    {
+      "condition": "cond04_EtOH4H2O6",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    },
+    {
+      "condition": "cond05_EtOH5H2O5",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    },
+    {
+      "condition": "cond06_EtOH6H2O4",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    },
+    {
+      "condition": "cond07_EtOH7H2O3",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    },
+    {
+      "condition": "cond08_EtOH8H2O2",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    },
+    {
+      "condition": "cond09_EtOH9H2O1",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    },
+    {
+      "condition": "cond10_pureEtOH",
+      "status": "running/incomplete",
+      "si_o_cn": "",
+      "si_si_cn": "",
+      "oo_cn": "",
+      "oh_cn": "",
+      "frames_used": 0,
+      "note": "production log not complete; smoke dumps ignored"
+    }
+  ]
+}
