@@ -55,3 +55,6 @@ results/tables/*
 .DS_Store
 Thumbs.db
 *.swp
+
+# --- Downloaded release assets / force fields (local only) ---
+downloads/

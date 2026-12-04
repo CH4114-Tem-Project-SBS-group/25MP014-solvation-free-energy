@@ -1,0 +1,19 @@
+[project]
+name = "solvation-free-energy"
+version = "0.1.0"
+description = "CH4114 project 25MP014 — solvation free energy workflow"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Required by simulations/silica/SINP .py
+    "numpy",
+    "ase",
+]
+
+[dependency-groups]
+analysis = [
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "mdanalysis",
+]

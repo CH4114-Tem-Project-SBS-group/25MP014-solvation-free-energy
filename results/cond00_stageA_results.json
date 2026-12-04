@@ -1,0 +1,85 @@
+{
+  "project": "25MP014 solvation free energy",
+  "stage": "A (ReaxFF equilibration + thermal + structural validation)",
+  "condition": "cond00_purewater",
+  "solute": "silica nanoparticle Si58 O146 H60 (+solvent)",
+  "engine": "LAMMPS 30 Sep 2026 - Update 1, ReaxFF + qeq/reaxff",
+  "force_field": "combined multi-element ReaxFF (C,H,O,N,S,Si,Al) ffield.reax  [UNVALIDATED for silica-ethanol/silica-water]",
+  "system": "periodic cubic cell, ReaxFF, timestep 0.1 fs",
+  "status": "COMPLETED_RC0_NOT_CONVERGED",
+  "scientific_result": "NONE - no solvation free energy computed; no validated analytical result",
+  "run": {
+    "wall_time": "0:14:29",
+    "md_steps_reported_total": 10058,
+    "ranks": 10,
+    "errors": 0,
+    "exit": "rc=0"
+  },
+  "system_atoms": {
+    "Si": 58,
+    "O": 1340,
+    "H": 2448,
+    "C": 0
+  },
+  "structure_validation": {
+    "natoms": 3846,
+    "counts": {
+      "Si": 58,
+      "O": 1340,
+      "H": 2448,
+      "C": 0
+    },
+    "Si_O_nearest_A_mean": 1.5701,
+    "Si_coordination_mean": 4.0,
+    "Si_four_coordination_fraction": 1.0,
+    "O_H_nearest_A_mean": 1.0609,
+    "Si_H_nearest_A_min_spurious_check": 2.0387,
+    "Si_intact": true
+  },
+  "convergence": {
+    "note": "block-averaged over available thermo; NOT converged",
+    "n_thermo_rows": 56,
+    "metrics": {
+      "temp": {
+        "mean": 330.2307,
+        "block_std": 46.0997
+      },
+      "press": {
+        "mean": -7029.7295,
+        "block_std": 3870.0304
+      },
+      "pe": {
+        "mean": -350015.4991,
+        "block_std": 3442.8188
+      },
+      "ke": {
+        "mean": 3784.845,
+        "block_std": 528.3588
+      },
+      "etotal": {
+        "mean": -346230.6537,
+        "block_std": 3152.8077
+      },
+      "density": {
+        "mean": 1.294,
+        "block_std": 0.0929
+      },
+      "vol": {
+        "mean": 32975.0667,
+        "block_std": 2559.3349
+      }
+    }
+  },
+  "caveats": [
+    "NOT thermally converged",
+    "force field NOT validated",
+    "NOT a free-energy calculation",
+    "cond00 only of 11 conditions",
+    "Stage B not implemented"
+  ],
+  "outputs": {
+    "thermo_csv": "results/cond00_thermo.csv",
+    "trajectory": "simulations/silica/runs/conditions/cond00_purewater/stageA_converge.lammpstrj",
+    "log": "simulations/silica/runs/conditions/cond00_purewater/stageA_converge.log"
+  }
+}
