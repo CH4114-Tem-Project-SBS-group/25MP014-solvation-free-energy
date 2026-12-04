@@ -39,7 +39,7 @@
       \vspace{0.30cm}
       \begin{itemize}
         \item Build/relax the silica nanoparticle. {\scriptsize\color{owlSage}(done)}
-        \item Map 10 valid mixtures (11 attempted). {\scriptsize\color{owlSage}(done)}
+        \item Map all \textbf{11} mixtures. {\scriptsize\color{owlSage}(done)}
         \item Validate silica/solvent structure. {\scriptsize\color{owlSage}(done)}
         \item Compute $\Delta G_{\rm solv}$ by TI. {\scriptsize\color{owlRust}(planned)}
         \item Split electrostatics vs vdW. {\scriptsize\color{owlRust}(planned)}
@@ -55,7 +55,7 @@
       \vspace{0.08cm}
       \begin{block}{Data status}
         \small
-        10/11 mixtures valid (pure EtOH NaN). Runs not converged;
+        11/11 mixtures valid after pure-EtOH retry. Runs not converged;
         ReaxFF unvalidated. No free-energy number is claimed.
       \end{block}
     \end{column}
@@ -89,7 +89,7 @@
       \small
       \textbf{Engine:} LAMMPS (ReaxFF, QEq) \\[2pt]
       \textbf{Box:} periodic, 0.1 fs; 300 K target \\[2pt]
-      \textbf{Mixtures:} EtOH:H$_2$O = 0:10 \dots 9:1 \\[2pt]
+      \textbf{Mixtures:} EtOH:H$_2$O = 0:10 \dots 10:0 \\[2pt]
       \textbf{Hardware:} Apple M4, 10 MPI ranks \\
       {\scriptsize (no CUDA GPU on this Mac)}
     \end{column}
@@ -125,8 +125,8 @@
 \begin{frame}{Primary result I: structural response}
   \centering
   \fig[width=0.93\linewidth,height=0.64\textheight,keepaspectratio]{fig_heatmap_metrics.pdf}\\[-2pt]
-  {\scriptsize Structure only; colour = row z-score; annotation = raw value;
-  pure EtOH = NaN (grey). Thermal/density diagnostics follow.}
+  {\scriptsize Structure only; colour = row z-score; annotation = raw value.
+  Thermal/density diagnostics follow.}
 \end{frame}
 
 % ---------------------------------------------------------------- 6
@@ -134,7 +134,7 @@
   \centering
   \fig[width=0.82\linewidth,height=0.70\textheight,keepaspectratio]{fig_contour_coordination.pdf}\\[-1pt]
   {\small Silica O neighbours only, last frame: Si--O CN at $r = 2.0$\,\AA{}
-  falls from \textbf{4.0} (over-compressed water) to \textbf{2.2} (90\% EtOH).}
+  falls from \textbf{4.0} (over-compressed water) to \textbf{1.9} (pure EtOH).}
 \end{frame}
 
 % ---------------------------------------------------------------- 7
@@ -148,7 +148,7 @@
               ($r\approx-0.9$): thermal network degradation.
         \item Mixtures sit at $\rho\approx0.33$ g/cm$^3$ (not liquid);
               pure water is over-compressed at \textbf{1.46}.
-        \item Pure EtOH trajectory is \textbf{NaN} and excluded.
+        \item Pure EtOH retried: stable but \textbf{unconverged}.
       \end{itemize}
       \vspace{0.05cm}
       \textbf{So what?}
@@ -189,7 +189,7 @@
         \draw[owlInk,->,thick] (-0.9,0) -- (-0.9,8.6)
           node[above,font=\scriptsize]{EtOH};
         \node[font=\scriptsize,anchor=north] at (9,-1.7)
-          {10 usable mixtures $\times$ 21 $\lambda$ $=210$ runs};
+          {11 mixtures $\times$ 21 $\lambda$ $=231$ runs};
       \end{tikzpicture}
     \end{column}
     \begin{column}{0.45\textwidth}
@@ -202,7 +202,7 @@
         \item Scale \textbf{solute$\leftrightarrow$solvent} only; soft-core
               to avoid endpoint singularities.
         \item 21 $\lambda$ windows; TI vs BAR/MBAR cross-check.
-        \item Pure EtOH excluded until stable.
+        \item All 11 mixtures now valid.
       \end{itemize}
       \vspace{0.05cm}
       \begin{block}{Status}
@@ -217,19 +217,19 @@
 \begin{frame}{Conclusions \& next steps}
   \begin{itemize}
     \item Built a ReaxFF workflow for an amorphous, hydroxylated silica NP
-          in 11 water--ethanol mixtures (10 usable).
+          in 11 water--ethanol mixtures (all valid).
     \item Validation is \textbf{mixed}: Si--O $-2.3\%$ and Si--O--Si
           $-1.3\%$, but \textbf{O--H $+11\%$} and Si--Si $-10.9\%$ ---
           a real force-field weakness for solvation.
-    \item Si--O coordination falls 4.0 $\rightarrow$ 2.2 with EtOH,
-          but it \textbf{co-varies with temperature} ($r\approx-0.9$):
+    \item Si--O coordination falls 4.0 $\rightarrow$ 1.9 with EtOH,
+          but it \textbf{co-varies with temperature} ($r\approx-0.7$):
           this is not yet evidence for a solvation free energy.
   \end{itemize}
   \vspace{0.2cm}
   \begin{block}{Immediate next steps}
     \small
     Density-matched packing $\rightarrow$ converged NPT/NVT $\rightarrow$
-    validated force field $\rightarrow$ 210-run $\lambda$-TI $\rightarrow$
+    validated force field $\rightarrow$ 231-run $\lambda$-TI $\rightarrow$
     $\Delta G_{\rm solv}$ + electrostatics/vdW decomposition.
   \end{block}
   \vspace{0.2cm}
@@ -256,7 +256,7 @@
       \vspace{0.15cm}
 
       \textbf{Analysis:} last frame for structure and the CN contour;
-      3-frame average for the CN table; pure EtOH excluded (NaN).
+      3-frame average for the CN table; all 11 mixtures valid.
       \vspace{0.15cm}
 
       \textbf{Code:} \texttt{analysis/scripts/}, \texttt{presentation/figures/gen\_figures.py}.

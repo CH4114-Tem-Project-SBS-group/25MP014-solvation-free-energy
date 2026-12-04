@@ -9,4 +9,4 @@ cond06_EtOH6H2O4,completed,0:06:40,0,615.21,46.53,0.3551,0.0247,0.3276,1.575,1.6
 cond07_EtOH7H2O3,completed,0:09:13,0,677.94,31.65,0.3407,0.0183,0.2931,1.632,1.446,False,fails simple convergence screen
 cond08_EtOH8H2O2,completed,0:09:32,0,643.21,28.42,0.3363,0.0143,0.2069,1.683,1.519,False,fails simple convergence screen
 cond09_EtOH9H2O1,completed,0:08:01,0,605.06,36.48,0.345,0.0158,0.2241,1.689,1.5,False,fails simple convergence screen
-cond10_pureEtOH,invalid (NaN),0:05:57,0,,,,,,,,False,non-finite thermo; trajectory unusable
+cond10_pureEtOH,completed,0:14:44,0,519.67,79.33,0.4033,0.0332,0.2241,1.847,1.464,False,fails simple convergence screen

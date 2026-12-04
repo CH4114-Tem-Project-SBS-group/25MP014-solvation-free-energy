@@ -33,7 +33,7 @@ But: CN anti-correlates with T (r≈−0.9); sparse packing (ρ≈0.33), T drift
 Direct answer: composition does reshape the shell, but these runs cannot separate physics from equilibration artefacts → no defensible ΔG.
 
 ## 8 Exploratory extension
-10 usable mixtures × 21 λ = 210 TI windows (pure EtOH excluded); scale solute↔solvent only; TI + BAR/MBAR cross-check; deliverable = ΔG heatmap.
+11 mixtures × 21 λ = 231 TI windows (pure EtOH excluded); scale solute↔solvent only; TI + BAR/MBAR cross-check; deliverable = ΔG heatmap.
 Status: designed + scaffolded; requires validated FF + converged Stage A.
 
 ## 9 Conclusions

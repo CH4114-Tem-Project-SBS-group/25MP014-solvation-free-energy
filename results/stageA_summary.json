@@ -153,18 +153,18 @@
     },
     {
       "condition": "cond10_pureEtOH",
-      "status": "invalid (NaN)",
-      "wall_time": "0:05:57",
+      "status": "completed",
+      "wall_time": "0:14:44",
       "errors": 0,
-      "temp_mean": "",
-      "temp_block_std": "",
-      "density_mean": "",
-      "density_block_std": "",
-      "si4": "",
-      "si_o_mean": "",
-      "o_h_mean": "",
+      "temp_mean": 519.67,
+      "temp_block_std": 79.33,
+      "density_mean": 0.4033,
+      "density_block_std": 0.0332,
+      "si4": 0.2241,
+      "si_o_mean": 1.847,
+      "o_h_mean": 1.464,
       "converged_screen": false,
-      "note": "non-finite thermo; trajectory unusable"
+      "note": "fails simple convergence screen"
     }
   ]
 }

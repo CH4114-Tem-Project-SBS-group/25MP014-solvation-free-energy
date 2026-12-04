@@ -9,4 +9,4 @@ cond06_EtOH6H2O4,ok,2.793,2.172,4.39,2.199,3,
 cond07_EtOH7H2O3,ok,2.431,1.529,4.428,2.375,3,
 cond08_EtOH8H2O2,ok,2.19,1.483,3.672,2.182,3,
 cond09_EtOH9H2O1,ok,2.259,1.621,3.854,2.297,3,
-cond10_pureEtOH,invalid (NaN),,,,,0,non-finite thermo
+cond10_pureEtOH,ok,1.891,1.379,3.585,2.306,3,

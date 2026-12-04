@@ -103,13 +103,13 @@
     },
     {
       "condition": "cond10_pureEtOH",
-      "status": "invalid (NaN)",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "non-finite thermo"
+      "status": "ok",
+      "si_o_cn": 1.891,
+      "si_si_cn": 1.379,
+      "oo_cn": 3.585,
+      "oh_cn": 2.306,
+      "frames_used": 3,
+      "note": ""
     }
   ]
 }
