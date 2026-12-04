@@ -66,15 +66,15 @@
       "status": "running/incomplete",
       "wall_time": "",
       "errors": 0,
-      "temp_mean": 0.0,
-      "temp_block_std": 0.0,
-      "density_mean": 0.2936,
-      "density_block_std": 0.0,
-      "si4": 1.0,
-      "si_o_mean": 1.535,
-      "o_h_mean": 1.686,
+      "temp_mean": "",
+      "temp_block_std": "",
+      "density_mean": "",
+      "density_block_std": "",
+      "si4": "",
+      "si_o_mean": "",
+      "o_h_mean": "",
       "converged_screen": false,
-      "note": "fails simple convergence screen"
+      "note": "incomplete production run; metrics withheld"
     },
     {
       "condition": "cond05_EtOH5H2O5",

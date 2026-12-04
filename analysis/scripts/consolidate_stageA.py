@@ -76,7 +76,15 @@ def analyse(name, logf, dumpf):
             row["o_h_mean"] = round(float(oH.mean()), 3)
         except Exception as e:
             row["note"] = f"dump parse error: {e}"
-    if row["status"] == "completed" and row["temp_mean"] != "" and row["si4"] != "":
+    if row["status"] != "completed":
+        # do not report partial-run metrics as results
+        for k in ("temp_mean", "temp_block_std", "density_mean", "density_block_std",
+                  "si4", "si_o_mean", "o_h_mean"):
+            row[k] = ""
+        row["converged_screen"] = False
+        row["note"] = "incomplete production run; metrics withheld"
+        return row
+    if row["temp_mean"] != "" and row["si4"] != "":
         row["converged_screen"] = bool(abs(row["temp_mean"] - 300) <= 25 and row["si4"] >= 0.95)
     if not row["converged_screen"] and not row["note"]:
         row["note"] = "fails simple convergence screen"

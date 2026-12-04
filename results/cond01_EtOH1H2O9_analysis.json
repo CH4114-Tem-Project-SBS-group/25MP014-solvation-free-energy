@@ -1,0 +1,49 @@
+{
+  "condition": "cond00_purewater",
+  "n_thermo_rows": 56,
+  "wall_time": "0:04:02",
+  "converged": false,
+  "force_field_validated": false,
+  "solvation_free_energy": null,
+  "note": "Stage-A cond00 only; NOT converged; FF NOT validated; NO free energy.",
+  "structure": {
+    "natoms": 624,
+    "Si": 58,
+    "O": 246,
+    "H": 300,
+    "Si_O_nearest_A_mean": 1.5582,
+    "Si_four_coordination_fraction": 0.8276,
+    "O_H_nearest_A_mean": 1.5038,
+    "Si_H_min_spurious": 2.0897
+  },
+  "convergence_block_stats": {
+    "temp": {
+      "mean": 425.7321,
+      "block_std": 58.4568
+    },
+    "press": {
+      "mean": 218.1564,
+      "block_std": 1127.4631
+    },
+    "pe": {
+      "mean": -64427.9821,
+      "block_std": 143.7931
+    },
+    "ke": {
+      "mean": 790.6035,
+      "block_std": 108.5569
+    },
+    "etotal": {
+      "mean": -63637.3786,
+      "block_std": 236.1258
+    },
+    "density": {
+      "mean": 0.3275,
+      "block_std": 0.0383
+    },
+    "vol": {
+      "mean": 31446.1582,
+      "block_std": 3876.2954
+    }
+  }
+}
