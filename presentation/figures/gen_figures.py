@@ -69,7 +69,7 @@ def frame(c):
 def fig_heatmap(df):
     """Structural metrics only; z-score per row; explicit NaN column for pure EtOH."""
     metrics = ["si_o_cn", "si4", "oo_cn", "oh_cn"]
-    labels = ["Si–O CN\n(r=2.0 Å)", "Si 4-coord.\nfraction", "O–O CN\n(r=3.5 Å)", "O–H CN\n(r=2.5 Å)"]
+    labels = ["Si–O CN\n(r=2.0 Å)", "Si 4-coord.\nfraction", "O–O CN\n(r=3.5 Å, per O)", "O–H CN\n(r=2.5 Å, per O)"]
     m = df.set_index("etoh")[metrics].astype(float)
     z = (m - m.mean()) / m.std(ddof=0).replace(0, np.nan)
     if 1.0 in m.index:
@@ -125,7 +125,7 @@ def fig_contour(df):
     ax.set_ylabel("EtOH mole fraction")
     ax.set_ylim(0, 0.95)
     ax.set_yticks([0.0,0.2,0.4,0.6,0.8,0.9])
-    ax.set_title("Si–O coordination around silica oxygen", pad=8)
+    ax.set_title("Si–O coordination (silica O only)", pad=8)
     cb = fig.colorbar(cf, ax=ax, pad=0.02); cb.set_label("CN(r) per Si")
     fig.savefig(OUT / "fig_contour_coordination.pdf"); fig.savefig(OUT / "fig_contour_coordination.png", dpi=200)
     plt.close(fig)

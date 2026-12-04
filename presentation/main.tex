@@ -39,7 +39,7 @@
       \vspace{0.30cm}
       \begin{itemize}
         \item Build/relax the silica nanoparticle. {\scriptsize\color{owlSage}(done)}
-        \item Map \textbf{11} water--ethanol mixtures. {\scriptsize\color{owlSage}(done)}
+        \item Map 10 valid mixtures (11 attempted). {\scriptsize\color{owlSage}(done)}
         \item Validate silica/solvent structure. {\scriptsize\color{owlSage}(done)}
         \item Compute $\Delta G_{\rm solv}$ by TI. {\scriptsize\color{owlRust}(planned)}
         \item Split electrostatics vs vdW. {\scriptsize\color{owlRust}(planned)}
@@ -109,12 +109,13 @@
       \begin{itemize}
         \item Si--O: \textbf{1.57 \AA} vs 1.61 \AA\ ($-2.3\%$)
         \item O--H: \textbf{1.06 \AA} vs 0.97 \AA\ ($+11\%$)
-        \item Si--O--Si: $-1.3\%$; Si--Si: $-10.9\%$ (borderline)
+        \item Si--O--Si: $-1.3\%$; Si--Si: $-10.9\%$ (outside band)
       \end{itemize}
       \vspace{0.1cm}
       \begin{block}{Honest caveat}
-        \scriptsize Single final frame. The \textbf{+11\% O--H} error is
-        large for H-bonding and is not a good sign for solvation.
+        \scriptsize Single frame, over-compressed water case. The
+        \textbf{+11\% O--H} and \textbf{$-10.9\%$ Si--Si} errors are real
+        force-field weaknesses.
       \end{block}
     \end{column}
   \end{columns}
@@ -129,11 +130,11 @@
 \end{frame}
 
 % ---------------------------------------------------------------- 6
-\begin{frame}{Primary result II: coordination around silica oxygen}
+\begin{frame}{Primary result II: Si--O coordination (silica O only)}
   \centering
   \fig[width=0.82\linewidth,height=0.70\textheight,keepaspectratio]{fig_contour_coordination.pdf}\\[-1pt]
-  {\small Silica O only, single final frame: CN at $r = 2.0$\,\AA{} falls
-  from \textbf{4.0} (water) to \textbf{2.2} (90\% EtOH).}
+  {\small Silica O neighbours only, last frame: Si--O CN at $r = 2.0$\,\AA{}
+  falls from \textbf{4.0} (over-compressed water) to \textbf{2.2} (90\% EtOH).}
 \end{frame}
 
 % ---------------------------------------------------------------- 7
@@ -254,8 +255,8 @@
       $\approx0.33$ (packing mismatch). Water case 1.46 (over-compressed).
       \vspace{0.15cm}
 
-      \textbf{Analysis:} last frame for structure; 3 frames for CN;
-      pure EtOH excluded (NaN).
+      \textbf{Analysis:} last frame for structure and the CN contour;
+      3-frame average for the CN table; pure EtOH excluded (NaN).
       \vspace{0.15cm}
 
       \textbf{Code:} \texttt{analysis/scripts/}, \texttt{presentation/figures/gen\_figures.py}.
