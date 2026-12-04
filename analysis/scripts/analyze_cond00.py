@@ -11,7 +11,9 @@ from pathlib import Path
 import json
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parent
+while not (REPO / "pyproject.toml").exists() and REPO != REPO.parent:
+    REPO = REPO.parent
 D = REPO / "simulations" / "silica" / "runs" / "conditions" / "cond00_purewater"
 OUT = REPO / "results"
 LOG = D / "stageA_converge.log"

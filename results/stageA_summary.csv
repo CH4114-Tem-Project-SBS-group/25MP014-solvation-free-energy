@@ -1,0 +1,12 @@
+condition,status,wall_time,errors,temp_mean,temp_block_std,density_mean,density_block_std,si4,si_o_mean,o_h_mean,converged_screen,note
+cond00_purewater,completed,0:42:51,0,307.96,5.61,1.4631,0.168,1.0,1.573,1.077,True,
+cond01_EtOH1H2O9,completed,0:04:02,0,425.73,58.46,0.3275,0.0383,0.8276,1.558,1.504,False,fails simple convergence screen
+cond02_EtOH2H2O8,completed,0:04:49,0,521.95,19.08,0.3563,0.0485,0.6897,1.574,1.422,False,fails simple convergence screen
+cond03_EtOH3H2O7,completed,0:04:03,0,591.01,40.68,0.3336,0.0341,0.3966,1.596,1.363,False,fails simple convergence screen
+cond04_EtOH4H2O6,running/incomplete,,0,0.0,0.0,0.2936,0.0,1.0,1.535,1.686,False,fails simple convergence screen
+cond05_EtOH5H2O5,missing,,,,,,,,,,False,no log
+cond06_EtOH6H2O4,missing,,,,,,,,,,False,no log
+cond07_EtOH7H2O3,missing,,,,,,,,,,False,no log
+cond08_EtOH8H2O2,missing,,,,,,,,,,False,no log
+cond09_EtOH9H2O1,missing,,,,,,,,,,False,no log
+cond10_pureEtOH,missing,,,,,,,,,,False,no log
