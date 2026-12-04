@@ -43,23 +43,23 @@
     },
     {
       "condition": "cond04_EtOH4H2O6",
-      "status": "running/incomplete",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "status": "ok",
+      "si_o_cn": 3.253,
+      "si_si_cn": 2.529,
+      "oo_cn": 5.561,
+      "oh_cn": 2.415,
+      "frames_used": 3,
+      "note": ""
     },
     {
       "condition": "cond05_EtOH5H2O5",
-      "status": "running/incomplete",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "status": "ok",
+      "si_o_cn": 2.621,
+      "si_si_cn": 1.816,
+      "oo_cn": 4.989,
+      "oh_cn": 2.402,
+      "frames_used": 3,
+      "note": ""
     },
     {
       "condition": "cond06_EtOH6H2O4",

@@ -3,8 +3,8 @@ cond00_purewater,ok,4.0,2.989,11.35,6.592,3,
 cond01_EtOH1H2O9,ok,3.839,2.897,6.87,2.535,3,
 cond02_EtOH2H2O8,ok,3.586,2.621,7.027,2.684,3,
 cond03_EtOH3H2O7,ok,3.138,2.138,6.182,2.492,3,
-cond04_EtOH4H2O6,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
-cond05_EtOH5H2O5,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
+cond04_EtOH4H2O6,ok,3.253,2.529,5.561,2.415,3,
+cond05_EtOH5H2O5,ok,2.621,1.816,4.989,2.402,3,
 cond06_EtOH6H2O4,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
 cond07_EtOH7H2O3,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
 cond08_EtOH8H2O2,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
