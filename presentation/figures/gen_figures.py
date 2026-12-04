@@ -44,6 +44,8 @@ DUMPMAP = {"cond00_purewater": "stageA_longer.lammpstrj",
            "cond01_EtOH1H2O9": "cond01_longer.lammpstrj"}
 for c in CONDS:
     DUMPMAP.setdefault(c, f"{c}.lammpstrj")
+if (BASE / "cond10_pureEtOH" / "cond10_retry.lammpstrj").exists():
+    DUMPMAP["cond10_pureEtOH"] = "cond10_retry.lammpstrj"
 
 spec = importlib.util.spec_from_file_location(
     "ac", REPO / "analysis" / "scripts" / "analyze_cond00.py")
@@ -70,9 +72,15 @@ def fig_heatmap(df):
     labels = ["Si–O CN\n(r=2.0 Å)", "Si 4-coord.\nfraction", "O–O CN\n(r=3.5 Å)", "O–H CN\n(r=2.5 Å)"]
     m = df.set_index("etoh")[metrics].astype(float)
     z = (m - m.mean()) / m.std(ddof=0).replace(0, np.nan)
-    cols = [f"{x:.1f}" for x in m.index] + ["1.0"]
-    zz = z.T.copy(); zz["nan"] = np.nan
-    ann = m.T.round(2).astype(object); ann["nan"] = "NaN"
+    if 1.0 in m.index:
+        cols = [f"{x:.1f}" for x in m.index]
+        zz = z.T.copy(); ann = m.T.round(2).astype(object)
+        nan_col = False
+    else:
+        cols = [f"{x:.1f}" for x in m.index] + ["1.0"]
+        zz = z.T.copy(); zz["nan"] = np.nan
+        ann = m.T.round(2).astype(object); ann["nan"] = "NaN"
+        nan_col = True
     fig, ax = plt.subplots(figsize=(7.2, 3.3))
     sns.heatmap(zz, annot=ann, fmt="", cmap="RdBu_r", center=0, ax=ax,
                 linewidths=1.0, linecolor="white",
@@ -82,8 +90,8 @@ def fig_heatmap(df):
     ax.set_yticklabels(labels, rotation=0, fontsize=8.5)
     ax.set_xlabel("EtOH mole fraction")
     ax.set_title("Structural response (single final frame; preliminary)", pad=8)
-    # grey out NaN column
-    ax.add_patch(plt.Rectangle((10, 0), 1, 4, fill=True, color="#D9D9D9", alpha=0.55, lw=0))
+    if nan_col:
+        ax.add_patch(plt.Rectangle((10, 0), 1, 4, fill=True, color="#D9D9D9", alpha=0.55, lw=0))
     fig.savefig(OUT / "fig_heatmap_metrics.pdf"); fig.savefig(OUT / "fig_heatmap_metrics.png", dpi=200)
     plt.close(fig)
 

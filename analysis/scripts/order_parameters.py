@@ -35,7 +35,11 @@ for i in range(2, 11):
     n = {2: "cond02_EtOH2H2O8", 3: "cond03_EtOH3H2O7", 4: "cond04_EtOH4H2O6",
          5: "cond05_EtOH5H2O5", 6: "cond06_EtOH6H2O4", 7: "cond07_EtOH7H2O3",
          8: "cond08_EtOH8H2O2", 9: "cond09_EtOH9H2O1", 10: "cond10_pureEtOH"}[i]
-    RUNS[n] = ("autoconv.log", f"{n}.lammpstrj")
+    base = REPO / "simulations" / "silica" / "runs" / "conditions" / n
+    if n == "cond10_pureEtOH" and (base / "cond10_retry.log").exists():
+        RUNS[n] = ("cond10_retry.log", "cond10_retry.lammpstrj")
+    else:
+        RUNS[n] = ("autoconv.log", f"{n}.lammpstrj")
 
 
 def coordination(pos, cell, mask_i, mask_j, cutoff, same=False):

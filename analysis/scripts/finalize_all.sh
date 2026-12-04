@@ -30,7 +30,11 @@ for i in $(seq -w 0 10); do
     07) run_one cond07_EtOH7H2O3 autoconv.log cond07_EtOH7H2O3.lammpstrj ;;
     08) run_one cond08_EtOH8H2O2 autoconv.log cond08_EtOH8H2O2.lammpstrj ;;
     09) run_one cond09_EtOH9H2O1 autoconv.log cond09_EtOH9H2O1.lammpstrj ;;
-    10) run_one cond10_pureEtOH autoconv.log cond10_pureEtOH.lammpstrj ;;
+    10) if [ -f "$BASE/cond10_pureEtOH/cond10_retry.log" ]; then
+          run_one cond10_pureEtOH cond10_retry.log cond10_retry.lammpstrj
+        else
+          run_one cond10_pureEtOH autoconv.log cond10_pureEtOH.lammpstrj
+        fi ;;
   esac
 done
 

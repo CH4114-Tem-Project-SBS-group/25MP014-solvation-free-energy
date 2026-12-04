@@ -39,7 +39,11 @@ for i in range(2, 11):
         8: "cond08_EtOH8H2O2", 9: "cond09_EtOH9H2O1", 10: "cond10_pureEtOH",
     }
     n = names[i]
-    RUNS[n] = ("autoconv.log", f"{n}.lammpstrj")
+    base = REPO / "simulations" / "silica" / "runs" / "conditions" / n
+    if n == "cond10_pureEtOH" and (base / "cond10_retry.log").exists():
+        RUNS[n] = ("cond10_retry.log", "cond10_retry.lammpstrj")
+    else:
+        RUNS[n] = ("autoconv.log", f"{n}.lammpstrj")
 
 
 def analyse(name, logf, dumpf):
