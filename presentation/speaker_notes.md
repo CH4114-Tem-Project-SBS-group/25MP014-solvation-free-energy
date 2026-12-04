@@ -14,7 +14,7 @@ Cristobalite → ReaxFF melt/quench → spherical cut + OH passivation → 11 mi
 Engine: LAMMPS ReaxFF/QEq, 0.1 fs; Apple M4, 10 MPI ranks (no usable GPU path for ReaxFF).
 
 ## 4 Validation
-Si–O 1.57 vs 1.61 Å (−2.5%); 100% 4-coordinate Si; O–H +9%.
+Si–O 1.57 vs 1.61 Å (−2.3%); O–H +11%; Si–O–Si −1.3%; Si–Si −10.9%.
 Defend: structural benchmark only; single snapshot; no free-energy benchmark yet.
 
 ## 5 Primary result I
@@ -24,16 +24,16 @@ Defend: this is preliminary; conditions are not converged, so the gradient mixes
 
 ## 6 Primary result II
 Contour of cumulative Si–O coordination CN(r) vs EtOH fraction.
-Si–O CN 4.0 (water) → 2.3 (90% EtOH). The first shell weakens continuously.
+Silica-O CN 4.0 (water) → 2.2 (90% EtOH). The first shell weakens continuously.
 Defend: CN(r) avoids finite-size RDF normalisation problems.
 
 ## 7 Critical analysis
 Physical picture: ethanol dilutes water's H-bond network and competes for the silica surface; tetrahedral coordination is disrupted.
-But: sparse packing (ρ≈0.33), short runs, T drifts 425–680 K, ReaxFF unvalidated, pure EtOH NaN.
+But: CN anti-correlates with T (r≈−0.9); sparse packing (ρ≈0.33), T drifts 425–680 K, ReaxFF unvalidated, pure EtOH NaN.
 Direct answer: composition does reshape the shell, but these runs cannot separate physics from equilibration artefacts → no defensible ΔG.
 
 ## 8 Exploratory extension
-11 mixtures × 21 λ = 231 TI windows; scale solute↔solvent only; TI + BAR/MBAR cross-check; deliverable = ΔG heatmap.
+10 usable mixtures × 21 λ = 210 TI windows (pure EtOH excluded); scale solute↔solvent only; TI + BAR/MBAR cross-check; deliverable = ΔG heatmap.
 Status: designed + scaffolded; requires validated FF + converged Stage A.
 
 ## 9 Conclusions
