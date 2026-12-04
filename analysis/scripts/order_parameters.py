@@ -61,6 +61,9 @@ def main():
         row = {"condition": name, "status": "missing", "si_o_cn": "", "si_si_cn": "",
                "oo_cn": "", "oh_cn": "", "frames_used": 0, "note": ""}
         completed = log.exists() and "Total wall time:" in log.read_text()
+        if completed and "nan" in log.read_text().lower():
+            row["status"] = "invalid (NaN)"; row["note"] = "non-finite thermo"
+            rows.append(row); continue
         if not completed:
             row["status"] = "running/incomplete"
             row["note"] = "production log not complete; smoke dumps ignored"
@@ -71,6 +74,9 @@ def main():
         try:
             fr = ac.frames(dump)
             use = fr[-3:] if len(fr) >= 3 else fr
+            if any(not np.isfinite(pos).all() for _, pos, _, _ in use):
+                row["status"] = "invalid (NaN)"; row["note"] = "non-finite positions"
+                rows.append(row); continue
             agg = {k: [] for k in ("si_o", "si_si", "oo", "oh")}
             for elem, pos, cell, origin in use:
                 Si = elem == "Si"; O = elem == "O"; H = elem == "H"

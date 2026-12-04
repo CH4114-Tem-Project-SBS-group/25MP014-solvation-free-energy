@@ -63,53 +63,53 @@
     },
     {
       "condition": "cond06_EtOH6H2O4",
-      "status": "running/incomplete",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "status": "ok",
+      "si_o_cn": 2.793,
+      "si_si_cn": 2.172,
+      "oo_cn": 4.39,
+      "oh_cn": 2.199,
+      "frames_used": 3,
+      "note": ""
     },
     {
       "condition": "cond07_EtOH7H2O3",
-      "status": "running/incomplete",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "status": "ok",
+      "si_o_cn": 2.431,
+      "si_si_cn": 1.529,
+      "oo_cn": 4.428,
+      "oh_cn": 2.375,
+      "frames_used": 3,
+      "note": ""
     },
     {
       "condition": "cond08_EtOH8H2O2",
-      "status": "running/incomplete",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "status": "ok",
+      "si_o_cn": 2.19,
+      "si_si_cn": 1.483,
+      "oo_cn": 3.672,
+      "oh_cn": 2.182,
+      "frames_used": 3,
+      "note": ""
     },
     {
       "condition": "cond09_EtOH9H2O1",
-      "status": "running/incomplete",
-      "si_o_cn": "",
-      "si_si_cn": "",
-      "oo_cn": "",
-      "oh_cn": "",
-      "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "status": "ok",
+      "si_o_cn": 2.259,
+      "si_si_cn": 1.621,
+      "oo_cn": 3.854,
+      "oh_cn": 2.297,
+      "frames_used": 3,
+      "note": ""
     },
     {
       "condition": "cond10_pureEtOH",
-      "status": "running/incomplete",
+      "status": "invalid (NaN)",
       "si_o_cn": "",
       "si_si_cn": "",
       "oo_cn": "",
       "oh_cn": "",
       "frames_used": 0,
-      "note": "production log not complete; smoke dumps ignored"
+      "note": "non-finite thermo"
     }
   ]
 }

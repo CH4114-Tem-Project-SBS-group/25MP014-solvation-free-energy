@@ -5,8 +5,8 @@ cond02_EtOH2H2O8,ok,3.586,2.621,7.027,2.684,3,
 cond03_EtOH3H2O7,ok,3.138,2.138,6.182,2.492,3,
 cond04_EtOH4H2O6,ok,3.253,2.529,5.561,2.415,3,
 cond05_EtOH5H2O5,ok,2.621,1.816,4.989,2.402,3,
-cond06_EtOH6H2O4,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
-cond07_EtOH7H2O3,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
-cond08_EtOH8H2O2,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
-cond09_EtOH9H2O1,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
-cond10_pureEtOH,running/incomplete,,,,,0,production log not complete; smoke dumps ignored
+cond06_EtOH6H2O4,ok,2.793,2.172,4.39,2.199,3,
+cond07_EtOH7H2O3,ok,2.431,1.529,4.428,2.375,3,
+cond08_EtOH8H2O2,ok,2.19,1.483,3.672,2.182,3,
+cond09_EtOH9H2O1,ok,2.259,1.621,3.854,2.297,3,
+cond10_pureEtOH,invalid (NaN),,,,,0,non-finite thermo

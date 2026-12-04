@@ -60,6 +60,13 @@ def analyse(name, logf, dumpf):
     else:
         row["status"] = "running/incomplete"
     _, a = ac.thermo(txt)
+    if len(a) and not np.isfinite(a).all():
+        row["status"] = "invalid (NaN)"
+        row["note"] = "non-finite thermo; trajectory unusable"
+        for k in ("temp_mean", "temp_block_std", "density_mean", "density_block_std",
+                  "si4", "si_o_mean", "o_h_mean"):
+            row[k] = ""
+        return row
     if len(a):
         m, s = ac.blocks(a[:, 1]); row["temp_mean"], row["temp_block_std"] = round(m, 2), round(s, 2)
         m, s = ac.blocks(a[:, 6]); row["density_mean"], row["density_block_std"] = round(m, 4), round(s, 4)
@@ -67,6 +74,13 @@ def analyse(name, logf, dumpf):
         try:
             fr = ac.frames(dump)
             elem, pos, cell, origin = fr[-1]
+            if not np.isfinite(pos).all():
+                row["status"] = "invalid (NaN)"
+                row["note"] = "non-finite positions in trajectory"
+                for k in ("temp_mean", "temp_block_std", "density_mean", "density_block_std",
+                          "si4", "si_o_mean", "o_h_mean"):
+                    row[k] = ""
+                return row
             Si = elem == "Si"; O = elem == "O"; H = elem == "H"
             siO = np.sqrt(((pos[Si][:, None, :] - pos[O][None, :, :]) ** 2).sum(-1))
             coord = (siO < 2.0).sum(1)

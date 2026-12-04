@@ -1,0 +1,243 @@
+% !TEX program = pdflatex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{owl}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\graphicspath{{figures/}}
+
+\title{Solvation of a Silica Nanoparticle in Water--Ethanol Mixtures}
+\subtitle{Free energy, interfacial structure, and an honest error budget}
+\author{Bhumika Chakraborty}
+\institute{Roll 25MP014 \,\textbar\, SBS Group \,\textbar\, CH4114 Molecular Simulation}
+\date{December 2026}
+
+\newcommand{\fig}[2][width=\linewidth]{\includegraphics[#1]{#2}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+{\setbeamertemplate{footline}{}%
+ \setbeamercolor{background canvas}{bg=owlDeep}%
+ \setbeamercolor{normal text}{fg=owlCream}%
+\begin{frame}[plain]
+  \titlepage
+\end{frame}}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Problem statement \& objectives}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \textbf{Question.} How does solvent composition steer the
+      \emph{solvation free energy} and interfacial structure of an
+      amorphous, hydroxylated SiO$_2$ nanoparticle?
+      \vspace{0.35cm}
+      \begin{itemize}
+        \item Build and relax a realistic silica nanoparticle.
+        \item Map structure across \textbf{11} water--ethanol mixtures.
+        \item Compute $\Delta G_{\rm solv}$ by alchemical TI ($\lambda=0\!\to\!1$).
+        \item Separate electrostatic and van der Waals contributions.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Scope of this talk}
+        \small
+        Workflow $\rightarrow$ structural validation $\rightarrow$
+        mixture trends $\rightarrow$ critical limits $\rightarrow$
+        designed TI extension.
+      \end{block}
+      \vspace{0.1cm}
+      \begin{block}{Data status}
+        \small
+        Preliminary; runs not yet converged; force field unvalidated.
+        No free-energy number is claimed.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}{System \& simulation workflow}
+  \centering
+  \begin{tikzpicture}[node distance=3mm,
+    box/.style={draw=owlDeep,fill=owlDeep!7,rounded corners=2pt,
+                align=center,font=\scriptsize,inner sep=3pt,minimum height=8mm},
+    arr/.style={-{Stealth[length=2mm]},owlRust,thick}]
+    \node[box] (a) {Cristobalite\\CIF $4^3$};
+    \node[box,right=of a] (b) {ReaxFF\\melt/quench};
+    \node[box,right=of b] (c) {Cut + OH\\passivation};
+    \node[box,right=of c] (d) {11 water/EtOH\\mixtures};
+    \node[box,right=of d] (e) {Equilibrate\\(NPT/NVT)};
+    \node[box,right=of e] (f) {$\lambda$-TI\\Stage B};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+  \end{tikzpicture}
+  \vspace{0.45cm}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \fig[width=\linewidth,height=0.40\textheight,keepaspectratio]{../downloads/25MP014_silica_np_FULL/analysis/np_snapshot.png}
+      \vspace{-0.1cm}
+      {\scriptsize Amorphous SiO$_2$ NP: Si$_{58}$O$_{146}$H$_{60}$, $\varnothing\approx1.8$ nm}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \small
+      \textbf{Engine:} LAMMPS (ReaxFF, QEq) \\[2pt]
+      \textbf{Box:} periodic, 0.1 fs, 300 K target \\[2pt]
+      \textbf{Mixtures:} EtOH:H$_2$O = 0:10 \dots 10:0 \\[2pt]
+      \textbf{Hardware:} Apple M4, 10 MPI ranks \\
+      {\scriptsize (no usable GPU path for ReaxFF)}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Validation \& benchmarking}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \fig{fig_validation.pdf}\\[-2pt]
+      {\scriptsize Reference: cristobalite Si--O; ideal tetrahedral Si; water O--H.}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small
+      \begin{itemize}
+        \item Si--O bond: \textbf{1.57 \AA} vs 1.61 \AA\ ($-2.5\%$)
+        \item Tetrahedral Si: \textbf{100\%} 4-coordinated
+        \item O--H: \textbf{1.06 \AA} vs 0.97 \AA\ ($+9\%$)
+      \end{itemize}
+      \vspace{0.15cm}
+      \begin{block}{Honest caveat}
+        \scriptsize Structural benchmark only (single snapshot).
+        No free-energy or density benchmark yet; ReaxFF not validated
+        for silica--ethanol.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Primary result I: solvent-mixture response}
+  \centering
+  \fig[width=0.92\linewidth,height=0.66\textheight,keepaspectratio]{fig_heatmap_metrics.pdf}\\[-2pt]
+  {\scriptsize Colour: z-score across mixtures \quad Annotation: raw value \quad
+  (10/11 valid runs; pure EtOH NaN; preliminary)}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{Primary result II: interfacial structure}
+  \centering
+  \fig[width=0.80\linewidth,height=0.70\textheight,keepaspectratio]{fig_contour_coordination.pdf}\\[-1pt]
+  {\small Cumulative Si--O coordination CN$(r)$: the tetrahedral shell weakens
+  from \textbf{4.0} (water) to \textbf{2.3} (90\% EtOH).}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{Critical analysis \& physical insight}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \small
+      \textbf{What the data say}
+      \begin{itemize}
+        \item Solvent polarity reshapes the Si--O/O--H coordination shell.
+        \item Water preserves tetrahedral silica; ethanol reduces Si--O
+              neighbours.
+        \item This is a structural trend, \emph{not} yet a free energy.
+      \end{itemize}
+      \vspace{0.08cm}
+      \textbf{Key limitations}
+      \begin{itemize}
+        \item Sparse packing ($\rho\approx0.33$), short runs.
+        \item Drift to 425--680 K: \textbf{not converged}.
+        \item ReaxFF \textbf{unvalidated}; pure EtOH went NaN; no TI.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \fig[width=\linewidth,height=0.30\textheight,keepaspectratio]{fig_trend.pdf}\\[-2pt]
+      {\scriptsize Thermal/density drift across mixtures}
+      \vspace{0.12cm}
+      \begin{block}{Direct answer to Slide 1}
+        \scriptsize
+        Composition reshapes the solvation shell, but these trajectories
+        cannot separate physical solvation from artefacts --- no defensible
+        $\Delta G_{\rm solv}$ yet.
+      \end{block}
+      \vspace{0.08cm}
+      \begin{block}{What must change}
+        \scriptsize
+        Density-matched boxes; longer NPT/NVT; validated force field;
+        proper alchemical scaling.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\begin{frame}{Exploratory extension: $\lambda\times$ mixture TI design}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.155cm,y=0.155cm]
+        \foreach \m in {0,...,10}{
+          \foreach \l in {0,...,20}{
+            \pgfmathsetmacro{\c}{22+3.7*\l}
+            \fill[owlAmber!\c!owlDeep] (\l,\m) rectangle ++(0.82,0.82);
+          }
+        }
+        \draw[owlInk,->,thick] (0,-0.9) -- (18.3,-0.9)
+          node[right,font=\scriptsize]{$\lambda:\ 0\to1$};
+        \draw[owlInk,->,thick] (-0.9,0) -- (-0.9,9.6)
+          node[above,font=\scriptsize]{EtOH};
+        \node[font=\scriptsize,anchor=north] at (8.8,-1.7)
+          {11 mixtures $\times$ 21 $\lambda$ $=231$ runs};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \[
+        \Delta G_{\rm solv}=\int_0^1\!\left\langle
+        \frac{\partial U(\lambda)}{\partial\lambda}\right\rangle_{\!\lambda} d\lambda
+      \]
+      \begin{itemize}
+        \item Scale \textbf{solute$\leftrightarrow$solvent} only (elec. + vdW).
+        \item Cross-check: TI vs BAR/MBAR.
+        \item Deliverable: $\Delta G_{\rm solv}$ heatmap over mixtures.
+      \end{itemize}
+      \vspace{0.1cm}
+      \begin{block}{Status}
+        \scriptsize Designed and scaffolded (\texttt{build\_ti\_decks.py});
+        not yet executed --- requires validated force field + converged Stage A.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Conclusions \& next steps}
+  \begin{itemize}
+    \item Built an end-to-end ReaxFF workflow for an amorphous,
+          hydroxylated silica NP in 11 water--ethanol mixtures (10 valid).
+    \item Structural validation is encouraging (Si--O $-2.5\%$,
+          100\% tetrahedral Si), but equilibration and the force field
+          are not yet defensible.
+    \item Solvent composition clearly reshapes the Si--O coordination
+          shell --- a physical hypothesis, not yet a free energy.
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{block}{Immediate next steps}
+    \small
+    Density-matched packing $\rightarrow$ converged NPT/NVT $\rightarrow$
+    validated force field $\rightarrow$ 231-run $\lambda$-TI $\rightarrow$
+    $\Delta G_{\rm solv}$ landscape + electrostatics/vdW decomposition.
+  \end{block}
+  \vspace{0.25cm}
+  \centering\small\color{owlSage}
+  Thank you --- questions welcome.
+\end{frame}
+
+\end{document}
