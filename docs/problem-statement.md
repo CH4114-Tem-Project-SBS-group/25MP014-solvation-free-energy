@@ -6,7 +6,7 @@
 
 ---
 
-> Investigate the solvation free energy of a selected molecule using molecular simulation. Relate the free energy to molecular polarity, solute–solvent interactions and suitable structural order parameters. As an advanced challenge, train or employ machine-learning potentials and compare their performance against conventional force fields.
+> Investigate the solvation free energy of a selected molecule using molecular simulation. Relate the free energy to molecular polarity, solute–solvent interactions and suitable structural order parameters. As an advanced challenge, quantify preferential solvation of the silica nanoparticle in water/ethanol mixtures by comparing the local solvent composition in its first solvation shell with the bulk composition, and test whether the observed enrichment or depletion follows ideal mixing.
 
 ## Overview
 

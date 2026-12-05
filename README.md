@@ -63,13 +63,23 @@ Molecular polarity, the balance of electrostatic and van der Waals interactions,
 
 ## Advanced Challenge
 
-### Machine-Learning Potentials
+### Preferential Solvation in Water/Ethanol Mixtures
 
-Train a machine-learning potential independently, or apply an existing ML potential package, and assess its ability to reproduce solvation thermodynamics. Compare ML-based free energies and solvent structure with conventional force-field results.
+The eleven solvent compositions already simulated provide a direct way to test preferential solvation. For each water/ethanol mixture, compute the local ethanol mole fraction in the first solvation shell of the silica nanoparticle and compare it with the bulk composition.
+
+Use the Si–O and Si–ethanol radial distribution functions to define the first shell, distinguishing water oxygen from ethanol oxygen by molecule type. Report the enrichment or depletion,
+
+$$
+\Delta x_\mathrm{EtOH} = x_\mathrm{EtOH}^\mathrm{shell} - x_\mathrm{EtOH}^\mathrm{bulk},
+$$
+
+and test whether the trend follows ideal mixing. Correlate the result with the RDFs and order parameters already extracted from the trajectories. As an optional consistency check, estimate a Kirkwood–Buff integral from the RDFs.
+
+The challenge is to determine whether the nanoparticle surface preferentially adsorbs water or ethanol, whether the effect is strong enough to matter, and whether it helps explain the solvent dependence of the solvation free energy.
 
 ## Consolidated Problem Statement
 
-> Investigate the solvation free energy of a selected molecule using molecular simulation. Relate the free energy to molecular polarity, solute–solvent interactions and suitable structural order parameters. As an advanced challenge, train or employ machine-learning potentials and compare their performance against conventional force fields.
+> Investigate the solvation free energy of a selected molecule using molecular simulation. Relate the free energy to molecular polarity, solute–solvent interactions and suitable structural order parameters. As an advanced challenge, quantify preferential solvation of the silica nanoparticle in water/ethanol mixtures by comparing the local solvent composition in its first solvation shell with the bulk composition, and test whether the observed enrichment or depletion follows ideal mixing.
 
 ## Repository Structure
 
