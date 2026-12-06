@@ -1,0 +1,115 @@
+Stage A solvent molecule reconstruction and chemical-integrity check
+==============================================================================
+Read-only analysis of the recommended Stage-A production files.
+Geometric connectivity is NOT ReaxFF bond-order information.
+No RDF, coordination number, or free energy was computed.
+
+### cond00_purewater  x_EtOH=0.0
+First frame: step=20500, atoms=3846, box=29.460x29.460x29.460 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.061 A, 95th=5.843 A, max=11.118 A
+Initial labels: water=1194 (expected 1194), ethanol=0 (expected 0), ambiguous=0, assigned_atoms=3582/3582
+Nominal integrity: water mean=0.659, min=0.626, final=0.626; ethanol mean=nan, min=nan, final=nan; mean broken/ambiguous per frame: water 397.4/9.2, ethanol nan/nan; screening=NO-GO
+
+### cond01_EtOH1H2O9  x_EtOH=0.1
+First frame: step=20500, atoms=624, box=30.105x30.105x30.105 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.887 A, 95th=11.814 A, max=16.246 A
+Initial labels: water=90 (expected 90), ethanol=10 (expected 10), ambiguous=0, assigned_atoms=360/360
+Nominal integrity: water mean=0.954, min=0.944, final=0.956; ethanol mean=0.300, min=0.300, final=0.300; mean broken/ambiguous per frame: water 3.1/1.0, ethanol 7.0/0.0; screening=NO-GO
+
+### cond02_EtOH2H2O8  x_EtOH=0.2
+First frame: step=20500, atoms=684, box=29.516x29.516x29.516 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=4.832 A, 95th=10.960 A, max=17.437 A
+Initial labels: water=80 (expected 80), ethanol=20 (expected 20), ambiguous=0, assigned_atoms=420/420
+Nominal integrity: water mean=0.897, min=0.875, final=0.875; ethanol mean=0.330, min=0.300, final=0.300; mean broken/ambiguous per frame: water 6.1/2.1, ethanol 12.4/1.0; screening=NO-GO
+
+### cond03_EtOH3H2O7  x_EtOH=0.3
+First frame: step=20500, atoms=744, box=30.920x30.920x30.920 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=4.272 A, 95th=10.794 A, max=22.485 A
+Initial labels: water=70 (expected 70), ethanol=30 (expected 30), ambiguous=0, assigned_atoms=480/480
+Nominal integrity: water mean=0.770, min=0.743, final=0.771; ethanol mean=0.350, min=0.300, final=0.333; mean broken/ambiguous per frame: water 9.9/6.2, ethanol 15.7/3.8; screening=NO-GO
+
+### cond04_EtOH4H2O6  x_EtOH=0.4
+First frame: step=20500, atoms=804, box=31.776x31.776x31.776 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.760 A, 95th=9.508 A, max=21.198 A
+Initial labels: water=60 (expected 60), ethanol=40 (expected 40), ambiguous=0, assigned_atoms=540/540
+Nominal integrity: water mean=0.863, min=0.833, final=0.833; ethanol mean=0.578, min=0.550, final=0.575; mean broken/ambiguous per frame: water 5.8/2.4, ethanol 15.2/1.7; screening=NO-GO
+
+### cond05_EtOH5H2O5  x_EtOH=0.5
+First frame: step=20500, atoms=864, box=31.514x31.514x31.514 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=4.062 A, 95th=10.151 A, max=23.205 A
+Initial labels: water=50 (expected 50), ethanol=50 (expected 50), ambiguous=0, assigned_atoms=600/600
+Nominal integrity: water mean=0.776, min=0.740, final=0.740; ethanol mean=0.342, min=0.320, final=0.320; mean broken/ambiguous per frame: water 6.9/4.3, ethanol 30.2/2.7; screening=NO-GO
+
+### cond06_EtOH6H2O4  x_EtOH=0.6
+First frame: step=20500, atoms=924, box=31.830x31.830x31.830 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.896 A, 95th=10.194 A, max=24.384 A
+Initial labels: water=40 (expected 40), ethanol=60 (expected 60), ambiguous=0, assigned_atoms=660/660
+Nominal integrity: water mean=0.885, min=0.850, final=0.875; ethanol mean=0.448, min=0.433, final=0.450; mean broken/ambiguous per frame: water 2.7/1.9, ethanol 24.4/8.7; screening=NO-GO
+
+### cond07_EtOH7H2O3  x_EtOH=0.7
+First frame: step=20500, atoms=984, box=32.808x32.808x32.808 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.968 A, 95th=11.301 A, max=25.172 A
+Initial labels: water=30 (expected 30), ethanol=70 (expected 70), ambiguous=0, assigned_atoms=720/720
+Nominal integrity: water mean=0.867, min=0.867, final=0.867; ethanol mean=0.353, min=0.286, final=0.286; mean broken/ambiguous per frame: water 2.1/1.9, ethanol 40.0/5.3; screening=NO-GO
+
+### cond08_EtOH8H2O2  x_EtOH=0.8
+First frame: step=20500, atoms=1044, box=33.543x33.543x33.543 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.808 A, 95th=11.172 A, max=23.397 A
+Initial labels: water=20 (expected 20), ethanol=80 (expected 80), ambiguous=0, assigned_atoms=780/780
+Nominal integrity: water mean=0.840, min=0.800, final=0.800; ethanol mean=0.434, min=0.400, final=0.400; mean broken/ambiguous per frame: water 3.0/0.2, ethanol 38.3/7.0; screening=NO-GO
+
+### cond09_EtOH9H2O1  x_EtOH=0.9
+First frame: step=20500, atoms=1104, box=33.572x33.572x33.572 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.862 A, 95th=9.946 A, max=21.792 A
+Initial labels: water=10 (expected 10), ethanol=90 (expected 90), ambiguous=0, assigned_atoms=840/840
+Nominal integrity: water mean=0.690, min=0.600, final=0.700; ethanol mean=0.414, min=0.367, final=0.367; mean broken/ambiguous per frame: water 2.1/1.0, ethanol 40.2/12.5; screening=NO-GO
+
+### cond10_pureEtOH  x_EtOH=1.0
+First frame: step=40500, atoms=1164, box=31.959x31.959x31.959 A
+ID/type validation: 0 mismatches; displacement initial->first frame median=3.373 A, 95th=8.824 A, max=21.723 A
+Initial labels: water=0 (expected 0), ethanol=100 (expected 100), ambiguous=0, assigned_atoms=900/900
+Nominal integrity: water mean=nan, min=nan, final=nan; ethanol mean=0.441, min=0.400, final=0.410; mean broken/ambiguous per frame: water nan/nan, ethanol 48.8/7.2; screening=NO-GO
+
+
+==============================================================================
+COMPOSITION SUMMARY (nominal thresholds)
+  composition              water_init  EtOH_init  water_mean/min  EtOH_mean/min  dominant water / EtOH failure  screening
+  cond00_purewater              1194          0 0.659/0.626  n/a/n/a  water_OH_broken / n/a  NO-GO
+  cond01_EtOH1H2O9                90         10 0.954/0.944  0.300/0.300  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond02_EtOH2H2O8                80         20 0.897/0.875  0.330/0.300  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond03_EtOH3H2O7                70         30 0.770/0.743  0.350/0.300  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond04_EtOH4H2O6                60         40 0.863/0.833  0.578/0.550  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond05_EtOH5H2O5                50         50 0.776/0.740  0.342/0.320  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond06_EtOH6H2O4                40         60 0.885/0.850  0.448/0.433  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond07_EtOH7H2O3                30         70 0.867/0.867  0.353/0.286  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond08_EtOH8H2O2                20         80 0.840/0.800  0.434/0.400  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond09_EtOH9H2O1                10         90 0.690/0.600  0.414/0.367  water_OH_broken / ethanol_CC_broken  NO-GO
+  cond10_pureEtOH                  0        100 n/a/n/a  0.441/0.400  n/a / ethanol_CC_broken  NO-GO
+
+INTERPRETATION RULES (screening only)
+  >=95% intact  : molecular analysis may proceed, with limitations
+  80-95% intact : proceed only with sensitivity checks
+  <80% intact   : do not claim reliable molecular preferential solvation
+
+Thresholds: tight (CC 1.65, CO 1.55, OH 1.15 A),
+nominal (CC 1.75, CO 1.65, OH 1.25 A), loose (CC 1.85, CO 1.75, OH 1.35 A).
+
+ERRORS / WARNINGS: none in file parsing or initial label counts.
+
+OVERALL RECOMMENDATION
+  NO-GO for molecular RDF / preferential-solvation analysis.
+  No composition has both water and ethanol at >=80% intact.
+  Ethanol C-C connectivity is the limiting failure in every mixture.
+  Pure water (cond00) is also below 80% by the O-H criterion.
+
+TIMING NOTE
+  The production trajectories start after the NPT stage
+  (step 20500; cond10 retry step 40500).  The first available
+  production frame already contains the damage; the 0.5 ps
+  production window is too short to recover it.
+
+LIMITATIONS
+  - Geometric connectivity is not ReaxFF bond order.
+  - High temperature (426-678 K), low density, 0.5 ps, finite box.
+  - No species/bond-order output exists.
+  - Intact fractions are screening criteria, not proof of chemical validity.
