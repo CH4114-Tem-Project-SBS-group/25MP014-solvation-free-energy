@@ -3,7 +3,7 @@
 
 usage: python summarize.py ANALYSIS_DIR
    reads  ANALYSIS_DIR/fe_results.json and ANALYSIS_DIR/structure_results.json
-   writes ANALYSIS_DIR/summary.csv, summary.md, ideal_mixing.json and summary_*.png
+   writes ANALYSIS_DIR/summary.csv, summary.md and ideal_mixing.json
 
 Ideal-mixing test (README challenge): if the particle had no preference, the shell
 composition would equal the bulk one (x_shell = x_bulk).  A preference that does
@@ -104,82 +104,7 @@ def main():
     open(os.path.join(d, "summary.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
-    # ---- figures
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    x = np.array([r["x_EtOH"] for r in rows])
-    fig, ax = plt.subplots(2, 2, figsize=(11, 8.5))
-    a = ax[0, 0]
-    for key, lab, mk in (("dG_solv", r"$\Delta G_{solv}$", "o"), ("dG_elec", r"$\Delta G_{elec}$", "s"),
-                         ("dG_vdW", r"$\Delta G_{vdW}$", "^")):
-        y = np.array([r[key] if r[key] is not None else np.nan for r in rows])
-        e = np.array([r[key + "_err"] if r[key + "_err"] is not None else np.nan for r in rows])
-        a.errorbar(x, y, yerr=e, marker=mk, capsize=3, label=lab)
-    a.axhline(0, color="k", lw=0.5)
-    a.set(xlabel=r"$x_{EtOH}$", ylabel="kcal/mol", title="solvation free energy and its decomposition")
-    a.legend()
-    a = ax[0, 1]
-    if mix:
-        xb = np.array([r["x_bulk"] for r in mix])
-        for key, ekey, lab, mk in (("x_shell_A", "dx_A_err", "shell A (proximal)", "o"),
-                                   ("x_shell_B", "dx_B_err", "shell B (Si-O RDF)", "s")):
-            a.errorbar(xb, [r[key] for r in mix], yerr=[r[ekey] for r in mix], marker=mk, ls="", capsize=3, label=lab)
-        xx = np.linspace(0, 1, 101)
-        a.plot(xx, xx, "k--", lw=1, label="no preference")
-        if "A_proximal" in ideal:
-            K = ideal["A_proximal"]["K"]
-            a.plot(xx, K * xx / (1 + (K - 1) * xx), "C0-", lw=1, label=f"constant K = {K:.2f}")
-    a.set(xlabel=r"$x_{EtOH}^{bulk}$", ylabel=r"$x_{EtOH}^{shell}$", xlim=(0, 1), ylim=(0, 1),
-          title="preferential solvation: ideal-mixing test")
-    a.legend(fontsize=8)
-    a = ax[1, 0]
-    if mix:
-        a.errorbar([r["x_bulk"] for r in mix], [r["dx_A"] for r in mix], yerr=[r["dx_A_err"] for r in mix],
-                   marker="o", capsize=3, label=r"$\Delta x$ (shell A)")
-        a.errorbar([r["x_bulk"] for r in mix], [r["dx_B"] for r in mix], yerr=[r["dx_B_err"] for r in mix],
-                   marker="s", capsize=3, label=r"$\Delta x$ (shell B)")
-        a.axhline(0, color="k", lw=0.5)
-    a.set(xlabel=r"$x_{EtOH}^{bulk}$", ylabel=r"$x^{shell}-x^{bulk}$", title="ethanol enrichment (+) / depletion (−)")
-    a.legend(fontsize=8)
-    a = ax[1, 1]
-    for key, lab in (("hb_don_W", "silanol → water"), ("hb_don_E", "silanol → ethanol"),
-                     ("hb_acc_W", "water → silanol"), ("hb_acc_E", "ethanol → silanol")):
-        a.plot(x, [r[key] if r[key] is not None else np.nan for r in rows], "-o", ms=4, label=lab)
-    a.set(xlabel=r"$x_{EtOH}$", ylabel="H-bonds per silanol", title="silanol hydrogen bonding")
-    a.legend(fontsize=8)
-    for a in ax.ravel():
-        a.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(os.path.join(d, "summary_main.png"), dpi=160)
-    plt.close(fig)
-
-    fig, ax = plt.subplots(1, 3, figsize=(14, 4.2))
-    E = np.array([r["E_coul_NS"] if r["E_coul_NS"] is not None else np.nan for r in rows])
-    G = np.array([r["dG_elec"] if r["dG_elec"] is not None else np.nan for r in rows])
-    sc = ax[0].scatter(E, G, c=x, cmap="viridis")
-    ee = np.linspace(np.nanmin(E) * 1.05, 0, 10)
-    ax[0].plot(ee, 0.5 * ee, "k--", lw=1, label="linear response: ΔG = ½⟨E⟩")
-    ax[0].set(xlabel=r"$\langle E_{coul}^{NP-solv}\rangle_{\lambda=1}$ (kcal/mol)", ylabel=r"$\Delta G_{elec}$ (kcal/mol)",
-              title="electrostatics: polarity of the solvent response")
-    ax[0].legend(fontsize=8)
-    plt.colorbar(sc, ax=ax[0], label=r"$x_{EtOH}$")
-    ax[1].plot(x, [r["KB_nu_EtOH"] if r["KB_nu_EtOH"] is not None else np.nan for r in rows], "-o")
-    ax[1].axhline(0, color="k", lw=0.5)
-    ax[1].set(xlabel=r"$x_{EtOH}$", ylabel=r"$\nu = \rho_E(G_{NE}-G_{NW})$", title="Kirkwood-Buff preferential binding")
-    ax[2].plot(x, [r["q_water_shell"] if r["q_water_shell"] is not None else np.nan for r in rows], "-o", label="water q, shell")
-    ax[2].plot(x, [r["q_water_bulk"] if r["q_water_bulk"] is not None else np.nan for r in rows], "-s", label="water q, bulk")
-    ax[2].plot(x, [r["P1_water_shell"] if r["P1_water_shell"] is not None else np.nan for r in rows], "-^", label="water dipole ⟨cos θ⟩, shell")
-    ax[2].plot(x, [r["P1_ethanol_shell"] if r["P1_ethanol_shell"] is not None else np.nan for r in rows], "-v", label="ethanol O→CH3 ⟨cos θ⟩, shell")
-    ax[2].axhline(0, color="k", lw=0.5)
-    ax[2].set(xlabel=r"$x_{EtOH}$", title="order parameters")
-    ax[2].legend(fontsize=7)
-    for a in ax:
-        a.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(os.path.join(d, "summary_order.png"), dpi=160)
-    plt.close(fig)
-    print(f"wrote {d}/summary.csv, summary.md, ideal_mixing.json, summary_main.png, summary_order.png")
+    print(f"wrote {d}/summary.csv, summary.md, ideal_mixing.json (figures: make_figures.py)")
 
 
 if __name__ == "__main__":

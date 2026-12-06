@@ -396,36 +396,37 @@ def figure(tag, res, r, gSiW, gSiE, gOhW, gOhE, d, gpW, gpE, xloc, rc, kb, out, 
     fig, ax = plt.subplots(2, 2, figsize=(10, 7.5))
     a = ax[0, 0]
     if res["nW"]:
-        a.plot(r, gSiW, label="Si-O(water)")
-        a.plot(r, gOhW, "--", label="Oh-O(water)")
+        a.plot(r, gSiW, color="#257de0", label="Si-O(water)")
+        a.plot(r, gOhW, "--", color="#257de0", lw=1, label="Oh-O(water)")
     if res["nE"]:
-        a.plot(r, gSiE, label="Si-O(ethanol)")
-        a.plot(r, gOhE, "--", label="Oh-O(ethanol)")
+        a.plot(r, gSiE, color="#f47230", label="Si-O(ethanol)")
+        a.plot(r, gOhE, "--", color="#f47230", lw=1, label="Oh-O(ethanol)")
     a.axvline(dB, color="gray", lw=0.8, ls=":")
     a.set(xlabel="r (A)", ylabel="g(r)", title="particle-solvent RDFs", xlim=(1.5, 12))
     a.legend(fontsize=8)
     a = ax[0, 1]
     if res["nW"]:
-        a.plot(d, gpW, label="water O")
+        a.plot(d, gpW, color="#257de0", label="water O")
     if res["nE"]:
-        a.plot(d, gpE, label="ethanol O")
+        a.plot(d, gpE, color="#f47230", label="ethanol O")
     a.axvline(dA, color="gray", lw=0.8, ls=":")
     a.set(xlabel="distance to nearest particle atom (A)", ylabel="proximal g(d)", xlim=(1.5, 12),
           title="proximal distribution")
     a.legend(fontsize=8)
     a = ax[1, 0]
     if res["nW"] and res["nE"]:
-        a.plot(d, xloc, label="local $x_{EtOH}(d)$")
-        a.axhline(res["x_bulk"], color="k", ls="--", lw=0.8, label="bulk")
+        a.plot(d, xloc, color="#257de0", label="local $x_{EtOH}(d)$")
+        a.axhline(res["x_bulk"], color="#666666", ls="--", lw=0.8, label="bulk")
         a.set(xlim=(2, 14), ylim=(0, 1))
     a.set(xlabel="distance to nearest particle atom (A)", ylabel="$x_{EtOH}$", title="local composition")
     a.legend(fontsize=8)
     a = ax[1, 1]
-    for key, lab in (("W", "$G_{NP,W}$"), ("E", "$G_{NP,E}$")):
+    for key, lab, colr in (("W", "$G_{NP,W}$", "#257de0"), ("E", "$G_{NP,E}$", "#f47230")):
         if kb.get(key):
-            a.plot(rc, kb[key]["G"], label=lab)
+            a.plot(rc, kb[key]["G"], color=colr, label=lab)
     a.set(xlabel="R (A)", ylabel="G(R) (A$^3$)", title="Kirkwood-Buff running integrals (corrected)")
-    a.legend(fontsize=8)
+    if a.get_legend_handles_labels()[0]:
+        a.legend(fontsize=8)
     for a in ax.ravel():
         a.grid(alpha=0.25)
     fig.suptitle(f"{tag}: x_EtOH = {res['x_EtOH_nominal']:.1f}")

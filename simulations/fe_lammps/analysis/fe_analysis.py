@@ -251,7 +251,7 @@ def analyse_comp(d):
         res[leg] = analyse_leg(st)
         # convergence: first / last fractions of every window
         conv = []
-        for f in (0.2, 0.4, 0.6, 0.8, 1.0):
+        for f in (0.2, 0.4, 0.5, 0.6, 0.8, 1.0):
             a = analyse_leg(st, (0.0, f))
             b = analyse_leg(st, (1.0 - f, 1.0))
             conv.append(dict(frac=f, TI_first=a["TI_trap"], BAR_first=a["BAR"],
@@ -278,63 +278,6 @@ def analyse_comp(d):
 
 
 # ----------------------------------------------------------------- output
-def plots(results, out):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    cmap = plt.get_cmap("viridis")
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
-    for r in results:
-        c = cmap(r["x_EtOH"])
-        for k, a in ((("q"), ax[0]), (("v"), ax[1])):
-            L = r[k]
-            a.errorbar(L["lam"], L["dudl"], yerr=L["dudl_err"], marker="o", ms=3, lw=1, color=c,
-                       capsize=2, label=f"x={r['x_EtOH']:.1f}")
-    ax[0].set(xlabel=r"$\lambda_q$ (particle charges)", ylabel=r"$\langle \partial U/\partial\lambda\rangle$ (kcal/mol)",
-              title="charge leg ($\\lambda_{vdW}=1$)")
-    ax[1].set(xlabel=r"$\lambda_{vdW}$ (soft-core LJ)", title="van der Waals leg ($\\lambda_q=0$)")
-    ax[1].legend(fontsize=7, ncol=2)
-    for a in ax:
-        a.axhline(0, color="k", lw=0.5)
-        a.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(os.path.join(out, "fe_TI_curves.png"), dpi=160)
-    plt.close(fig)
-
-    x = np.array([r["x_EtOH"] for r in results])
-    fig, ax = plt.subplots(figsize=(6.4, 4.4))
-    for key, lab, mk in (("dG_solv", r"$\Delta G_{solv}$", "o"), ("dG_elec", r"$\Delta G_{elec}$", "s"),
-                         ("dG_vdW", r"$\Delta G_{vdW}$", "^")):
-        ax.errorbar(x, [r[key] for r in results], yerr=[r[key + "_err"] for r in results],
-                    marker=mk, capsize=3, label=lab)
-    ax.plot(x, [r["dG_solv_BAR"] for r in results], "k--", lw=1, label=r"$\Delta G_{solv}$ (BAR)")
-    ax.set(xlabel=r"$x_{EtOH}$ (bulk mole fraction)", ylabel="free energy (kcal/mol)",
-           title="SiO$_2$ nanoparticle solvation free energy, 300 K")
-    ax.axhline(0, color="k", lw=0.5)
-    ax.grid(alpha=0.25)
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(os.path.join(out, "fe_vs_composition.png"), dpi=160)
-    plt.close(fig)
-
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
-    for r in results:
-        c = cmap(r["x_EtOH"])
-        for k, a in (("q", ax[0]), ("v", ax[1])):
-            cv = r[k]["convergence"]
-            f = [c_["frac"] for c_ in cv]
-            a.plot(f, [c_["TI_first"] - r[k]["TI_trap"] for c_ in cv], "-o", color=c, ms=3)
-            a.plot(f, [c_["TI_last"] - r[k]["TI_trap"] for c_ in cv], "--s", color=c, ms=3)
-    for a, t in zip(ax, ("charge leg", "vdW leg")):
-        a.set(xlabel="fraction of each window used (solid: first, dashed: last)",
-              ylabel=r"$\Delta G(f) - \Delta G(1)$ (kcal/mol)", title=f"TI convergence, {t}")
-        a.axhline(0, color="k", lw=0.5)
-        a.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(os.path.join(out, "fe_convergence.png"), dpi=160)
-    plt.close(fig)
-
-
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -393,8 +336,7 @@ def main():
                     f.write(f"{r['comp']},{leg},{p['lam_from']:.6f},{p['lam_to']:.6f},{p['bar_kcal']:.4f},"
                             f"{p['bar_err']:.4f},{p['fep_fwd_kcal']:.4f},{p['fep_bwd_kcal']:.4f},"
                             f"{p['sd_fwd_kT']:.3f},{p['sd_bwd_kT']:.3f}\n")
-    plots(results, out)
-    print(f"wrote {out}/fe_summary.csv, fe_windows.csv, fe_pairs.csv, fe_results.json and figures")
+    print(f"wrote {out}/fe_summary.csv, fe_windows.csv, fe_pairs.csv, fe_results.json (figures: make_figures.py)")
 
 
 if __name__ == "__main__":
