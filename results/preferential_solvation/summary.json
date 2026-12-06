@@ -1,0 +1,43 @@
+{
+  "n_systems": 11,
+  "r_cut_nm": 0.5,
+  "r_cut_sensitivity_nm": [
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6
+  ],
+  "mean_delta_x_interior": -0.12201869869027175,
+  "max_water_enrichment": {
+    "x_bulk": 0.5998134328358209,
+    "delta_x": -0.2147533915678314,
+    "x_shell": 0.3850600412679895
+  },
+  "min_ethanol_enrichment_factor": {
+    "x_bulk": 0.5,
+    "factor": 0.401815961758648
+  },
+  "crossover_xshell_0.5_bulk": 0.6650576357086967,
+  "crossover_hbond_0.5_bulk": 0.6717195658973047,
+  "ideal_mixing_rejected_from_x": 0.2,
+  "x_0.1_delta_x": -0.008583402204996995,
+  "x_0.1_delta_x_err": 0.0070486380997367626,
+  "internal_bulk_reference_max_abs_deviation": 0.014200119653040244,
+  "kb_sign_consistent_all_mixtures": true,
+  "solvent_density_ratio_min": 0.9470271388636147,
+  "solvent_density_ratio_max": 1.2099496225635398,
+  "pearson_dx_vs_KB_EW": 0.8161129157744665,
+  "DG_R2": {
+    "bulk_epsilon": 0.8046,
+    "local_epsilon": 0.6256,
+    "x_shell": 0.3229,
+    "x_bulk": 0.4956
+  },
+  "DG_R2_excluding_x0": {
+    "bulk_epsilon": 0.3209,
+    "local_epsilon": 0.2551,
+    "x_shell": 0.056,
+    "x_bulk": 0.1435
+  }
+}

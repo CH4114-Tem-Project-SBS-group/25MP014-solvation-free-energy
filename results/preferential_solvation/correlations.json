@@ -1,0 +1,43 @@
+{
+  "pearson_dx_vs_x_etoh_bulk": -0.23873400701002226,
+  "pearson_dx_vs_epsilon_mix": 0.4357801530712837,
+  "pearson_dx_vs_CN_OW": 0.2541384046012451,
+  "pearson_dx_vs_CN_OA": -0.16930942624422163,
+  "pearson_dx_vs_KB_EW": 0.8161129157744665,
+  "spearman_dx_vs_KB_EW": 0.7833333333333333,
+  "fit_deg1_coeffs": [
+    -0.05785244339477341,
+    -0.09309041032036437
+  ],
+  "fit_deg1_R2": 0.05699392610306142,
+  "fit_deg2_coeffs": [
+    0.9064381947456155,
+    -0.9643575689639698,
+    0.07312244193846414
+  ],
+  "fit_deg2_R2": 0.775552473597383,
+  "pearson_dx_vs_stageA_si_o_cn": 0.23789694796768165,
+  "spearman_dx_vs_stageA_si_o_cn": 0.15489789617658978,
+  "pearson_dx_vs_stageA_si_si_cn": 0.2713233045886435,
+  "spearman_dx_vs_stageA_si_si_cn": 0.173121178079718,
+  "pearson_dx_vs_stageA_oo_cn": 0.38577654858691424,
+  "spearman_dx_vs_stageA_oo_cn": 0.12756297332189748,
+  "pearson_dx_vs_stageA_oh_cn": 0.44624453623454224,
+  "spearman_dx_vs_stageA_oh_cn": 0.350798176635218,
+  "pearson_DGsolv_vs_x_etoh_bulk": -0.7040195674297768,
+  "R2_DGsolv_vs_x_etoh_bulk": 0.49564355132400983,
+  "pearson_DGsolv_vs_x_etoh_shell": -0.5682523162288708,
+  "R2_DGsolv_vs_x_etoh_shell": 0.32291069489947655,
+  "pearson_DGsolv_vs_epsilon_mix": 0.896992036762544,
+  "R2_DGsolv_vs_epsilon_mix": 0.8045947140154169,
+  "pearson_DGsolv_vs_epsilon_local": 0.7909707582475372,
+  "R2_DGsolv_vs_epsilon_local": 0.6256347404026837,
+  "excl0_pearson_DGsolv_vs_x_etoh_bulk": -0.37887239149044294,
+  "excl0_R2_DGsolv_vs_x_etoh_bulk": 0.14354428903368732,
+  "excl0_pearson_DGsolv_vs_x_etoh_shell": -0.2367021955295434,
+  "excl0_R2_DGsolv_vs_x_etoh_shell": 0.056027929368506424,
+  "excl0_pearson_DGsolv_vs_epsilon_mix": 0.5664547033366276,
+  "excl0_R2_DGsolv_vs_epsilon_mix": 0.3208709309321862,
+  "excl0_pearson_DGsolv_vs_epsilon_local": 0.5051036699734305,
+  "excl0_R2_DGsolv_vs_epsilon_local": 0.25512971742062807
+}

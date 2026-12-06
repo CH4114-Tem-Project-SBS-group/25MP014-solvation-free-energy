@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\sisetup{detect-all}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\xbulk}{x_{\mathrm{EtOH}}^{\mathrm{bulk}}}
+\newcommand{\xshell}{x_{\mathrm{EtOH}}^{\mathrm{shell}}}
+\newcommand{\Dx}{\Delta x}
+
+\title{\vspace{-1.2cm}\textbf{Challenge: preferential solvation of the silica nanoparticle\\ in water--ethanol mixtures}}
+\author{Bhumika Chakraborty \\ Roll 25MP014 \,\textbar\, SBS Group \,\textbar\, CH4114}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+\begin{abstract}
+\small
+The eleven classical water--ethanol compositions were used to measure the local solvent
+composition in the first solvation shell of a hydroxylated silica nanoparticle. The shell
+is defined from the Si--O RDFs and the local ethanol mole fraction is compared with the
+bulk. Water is preferentially adsorbed at every mixture composition; the effect is
+significant from 20\% bulk ethanol and reaches \(\Dx\approx-0.21\) near equimolar
+composition. The surface H-bond network switches from water-dominated to ethanol-dominated
+at about 67\% bulk ethanol. A Kirkwood--Buff-style integral has the same sign as \(\Dx\).
+The effect is strong enough to change the local environment, but it does not yet explain
+the solvent dependence of the preliminary solvation free energy; the free-energy data are
+short-sampled and unconverged.
+\end{abstract}
+
+\section{The challenge}
+
+Bulk composition and bulk dielectric constant are not necessarily the environment seen by
+a nanoparticle. If the hydroxylated silica surface preferentially adsorbs water, an
+ethanol-rich mixture can still wet the particle with a water-rich contact layer. The
+challenge is to measure the local ethanol mole fraction
+\(\xshell\) in the first solvation shell, compare it with \(\xbulk\) through
+\begin{equation}
+\Dx = \xshell - \xbulk ,
+\end{equation}
+test ideal mixing (\(\Dx=0\)), correlate the result with the RDFs and surface H-bonds, and
+ask whether the effect is large enough to explain the solvent dependence of the solvation
+free energy. Positive \(\Dx\) means ethanol enrichment; negative \(\Dx\) means water
+enrichment.
+
+\section{Method}
+
+The classical GROMACS model was used: frozen ClayFF-like silica
+(Si\(_{58}\)O\(_{146}\)H\(_{60}\), neutral, 60 Si--OH groups), SPC/E water, OPLS-AA
+ethanol; NVT, v-rescale thermostat, 300\,K, 1\,fs. All eleven compositions
+\(\xbulk=0.0,0.1,\ldots,1.0\) were analysed over 10\,ps. Missing compositions
+(0.3, 0.7, 0.9) were energy-minimised and run for 10\,ps; the short 5\,ps runs
+(0.4, 0.6, 0.8, 1.0) were extended/restarted to 10\,ps.
+
+The first shell was defined from the total Si--O RDF, whose first minimum lies in the
+range 0.39--0.49\,nm across compositions (typically 0.45--0.50\,nm for the mixtures). A
+common cutoff \(r_c=0.50\)\,nm was used for all mixtures; the sign of
+\(\Dx\) is unchanged for \(r_c=0.40\)--0.60\,nm. For every frame, the minimum-image
+distance of each water O and ethanol O to the nearest Si was computed; molecules within
+\(r_c\) were counted. Uncertainties are block averages over four contiguous trajectory
+blocks. An internal bulk reference (molecules farther than 0.60\,nm from any Si) agrees
+with the nominal bulk composition to within 0.014 mole fraction.
+
+Surface H-bonds were counted for silica OH \(\rightarrow\) water O, silica OH
+\(\rightarrow\) ethanol O, water H \(\rightarrow\) silica O, and ethanol H \(\rightarrow\)
+silica O. The Kirkwood--Buff-style running integral
+\(G_i(R)=4\pi\int_0^R[g_i(r)-1]r^2dr\) was evaluated from the Si--O RDFs; because the
+system contains one finite nanoparticle, it is used only as a qualitative consistency
+check.
+
+\section{Local composition}
+
+Table~\ref{tab:local} and Fig.~\ref{fig:dx} give the main result. \(\Dx<0\) for every
+mixture: the first shell is always water-enriched relative to the bulk. At
+\(\xbulk=0.1\), \(\Dx=-0.009\pm0.007\), consistent with ideal mixing. From
+\(\xbulk=0.2\) onward the deviation is significant by more than 10 standard errors.
+The largest mole-fraction enrichment is at \(\xbulk\approx0.5\)--0.6,
+\(\Dx\approx-0.21\). At \(\xbulk=0.5\) the shell contains about 29\% ethanol while the
+bulk is 50\% ethanol; the ethanol/water ratio in the shell is only 0.40 of the bulk ratio.
+The internal far-field composition reproduces the nominal bulk value to within 0.014, so
+the depletion is a local interfacial effect.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+\(\xbulk\) & \(\varepsilon_{\rm mix}\) & CN\(_{\rm Si-O_w}\) & CN\(_{\rm Si-O_E}\) &
+\(\xshell\) & \(\Dx\) & enrich. & \(x_{\rm far}\) \\
+\midrule
+0.0 & 78.4 & 2.18 & 0.00 & 0.000 & 0.000 & --- & 0.000 \\
+0.1 & 64.1 & 1.75 & 0.18 & 0.091 & $-0.009\pm0.007$ & 0.91 & 0.100 \\
+0.2 & 54.2 & 1.61 & 0.17 & 0.094 & $-0.106\pm0.006$ & 0.41 & 0.206 \\
+0.3 & 47.0 & 1.17 & 0.22 & 0.160 & $-0.141\pm0.006$ & 0.44 & 0.307 \\
+0.4 & 41.4 & 0.90 & 0.39 & 0.301 & $-0.099\pm0.004$ & 0.65 & 0.404 \\
+0.5 & 37.1 & 0.95 & 0.38 & 0.287 & $-0.213\pm0.004$ & 0.40 & 0.514 \\
+0.6 & 33.5 & 0.65 & 0.41 & 0.385 & $-0.215\pm0.009$ & 0.42 & 0.610 \\
+0.7 & 30.6 & 0.43 & 0.55 & 0.562 & $-0.138\pm0.009$ & 0.55 & 0.706 \\
+0.8 & 28.2 & 0.27 & 0.57 & 0.681 & $-0.119\pm0.009$ & 0.53 & 0.806 \\
+0.9 & 26.1 & 0.11 & 0.59 & 0.842 & $-0.058\pm0.004$ & 0.59 & 0.902 \\
+1.0 & 24.3 & 0.00 & 0.64 & 1.000 & 0.000 & --- & 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{First-shell composition. The enrichment factor is
+\([x_{\rm shell}/(1-x_{\rm shell})]/[x_{\rm bulk}/(1-x_{\rm bulk})]\); values below 1
+mean ethanol depletion. \(x_{\rm far}\) is the internal bulk reference (molecules
+\(>0.60\)\,nm from any Si).}
+\label{tab:local}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{delta_x_vs_bulk_1200.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{xshell_vs_bulk_1200.pdf}
+\end{minipage}
+\caption{Left: \(\Dx\) versus bulk composition; the dashed line is ideal mixing and the
+shaded band is \(|\Dx|<0.02\). Right: first-shell composition versus bulk; the dashed
+line is \(y=x\). The shell crosses \(x_{\rm shell}=0.5\) at
+\(\xbulk\approx0.665\).}
+\label{fig:dx}
+\end{figure}
+
+\section{RDF and interfacial-profile evidence}
+
+The Si--O\(_{\rm water}\) RDF has its first peak around 0.33--0.37\,nm and remains strong
+in the mixtures; the Si--O\(_{\rm ethanol}\) RDF is strongly depleted at short range
+(Fig.~\ref{fig:rdf}). At \(\xbulk=0.5\), \(g_{\rm Si-O_w}\approx2.0\) at 0.33\,nm while
+\(g_{\rm Si-O_E}\approx0.4\) at 0.4\,nm. The slab-resolved profile
+(Fig.~\ref{fig:rdf}) shows that ethanol is depleted at 0.30--0.45\,nm and recovers to the
+bulk value by about 0.5--0.6\,nm. This is a contact-layer effect, not a thick water pool.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{rdf_first_shell_1200.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{slab_profile_1200.pdf}
+\end{minipage}
+\caption{Left: Si--O\(_{\rm water}\) and Si--O\(_{\rm ethanol}\) RDFs; the dotted line is
+the first-shell cutoff \(r_c=0.50\)\,nm. Right: local ethanol mole fraction as a function
+of distance to the nearest surface Si for three bulk compositions; dotted lines are the
+bulk values.}
+\label{fig:rdf}
+\end{figure}
+
+\section{Surface hydrogen bonding and the crossover}
+
+Table~\ref{tab:hb} and Fig.~\ref{fig:hb} show the surface H-bond network. The water share
+of the silica--OH H-bonds closely tracks the water share of the first shell,
+\(1-\xshell\). The network switches from water-dominated to ethanol-dominated at
+\(\xbulk\approx0.67\), essentially the same crossover as the composition curve. Below
+that composition the surface is water-wetted; above it the surface is ethanol-wetted.
+This is a genuine solvochemical transition.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\(\xbulk\) & SiOH\(\rightarrow\)W & SiOH\(\rightarrow\)E & water share & WH\(\rightarrow\)SiO & EH\(\rightarrow\)SiO \\
+\midrule
+0.0 & 26.8 & --- & 1.00 & 57.0 & --- \\
+0.1 & 22.3 & 2.8 & 0.89 & 42.6 & 3.7 \\
+0.2 & 24.4 & 2.4 & 0.91 & 46.5 & 1.7 \\
+0.3 & 17.1 & 4.8 & 0.78 & 35.7 & 2.0 \\
+0.4 & 16.6 & 8.5 & 0.66 & 29.1 & 7.6 \\
+0.5 & 14.6 & 9.3 & 0.61 & 37.6 & 7.0 \\
+0.6 & 15.2 & 10.1 & 0.60 & 25.0 & 5.0 \\
+0.7 & 9.4 & 11.0 & 0.46 & 12.7 & 12.3 \\
+0.8 & 6.5 & 13.8 & 0.32 & 6.9 & 16.1 \\
+0.9 & 0.9 & 20.2 & 0.04 & 4.4 & 9.4 \\
+1.0 & --- & 17.6 & --- & --- & 12.5 \\
+\bottomrule
+\end{tabular}
+\caption{Average surface H-bonds per configuration. W = water, E = ethanol. The water
+share is SiOH\(\rightarrow\)W/(SiOH\(\rightarrow\)W + SiOH\(\rightarrow\)E).}
+\label{tab:hb}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{surface_hbonds_1200.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{hb_water_fraction_1200.pdf}
+\end{minipage}
+\caption{Left: surface H-bond counts. Right: water share of the silica--OH H-bonds
+compared with the water share of the first shell; the dotted line marks the 50\%
+crossover.}
+\label{fig:hb}
+\end{figure}
+
+\section{Kirkwood--Buff consistency check}
+
+For every mixture, \(G_E-G_W<0\) at \(R=1.2\)\,nm, i.e. the KB-style integral has the same
+sign as \(\Dx\) (water excess). Across the nine mixtures, the correlation between \(\Dx\)
+and \(G_E-G_W\) is Pearson \(r=0.82\) (Spearman 0.78). The running integral does not
+plateau for all compositions (especially \(\xbulk=0.2\) and 0.5), so the absolute
+magnitude is not meaningful; it is a qualitative consistency check, not a rigorous KB
+thermodynamic result for a finite nanoparticle.
+
+\section{Does it explain the solvation free energy?}
+
+Using the six \textbf{preliminary} \(\Delta G_{\rm solv}\) values
+(\(\Delta G_{\rm solv}=-\Delta G_{\rm dec}\)), the linear correlations are:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+descriptor & \(R^2\) (all six) & \(R^2\) excluding \(x=0\) \\
+\midrule
+bulk dielectric constant & 0.805 & 0.321 \\
+local dielectric constant from \(\xshell\) & 0.626 & 0.255 \\
+first-shell \(\xshell\) & 0.323 & 0.056 \\
+bulk \(\xbulk\) & 0.496 & 0.144 \\
+\bottomrule
+\end{tabular}
+\caption{Correlation of the preliminary \(\Delta G_{\rm solv}\) with bulk and local
+descriptors. The \(x=0\) point is a known outlier (+197\,kJ\,mol\(^{-1}\)); the
+six-point \(\Delta G\) set is short-sampled and unconverged.}
+\label{tab:dg}
+\end{table}
+
+The local composition is \emph{not} a better descriptor of the current \(\Delta G\) than
+the bulk composition or bulk dielectric constant. The best linear descriptor is the bulk
+dielectric constant, but that correlation is driven partly by the \(x=0\) outlier; once
+\(x=0\) is removed, all correlations are weak. Preferential water adsorption is therefore
+a robust structural effect, but it does \emph{not} by itself explain the solvent
+dependence of the preliminary free energy. Possible reasons are direct silica--ethanol
+interactions, ethanol-induced disruption of the water network, the non-linear relation
+between local composition and local dielectric response, and the short sampling of the
+free-energy calculations. The correct conclusion is that bulk polarity is not the local
+environment, so future converged \(\Delta G\) work should be analysed against
+\(\xshell\) and local composition; the present \(\Delta G\) data are not good enough to
+establish the link.
+
+\section{Is the effect strong enough to matter?}
+
+Yes, structurally: \(\Dx\) reaches about \(-0.21\) mole fraction, the ethanol/water ratio
+in the shell is only about 0.40--0.44 of the bulk ratio at \(\xbulk=0.2\)--0.6, the surface
+remains water-majority up to \(\xbulk\approx0.67\), and the surface H-bond network switches
+at the same composition. This is much larger than the statistical uncertainty
+(0.004--0.009 in \(\Dx\)).
+
+The effect is a contact-layer effect (recovering by 0.5--0.6\,nm), not a thick water pool.
+The normalized total solvent density in the first shell is 0.95--1.21 relative to the bulk
+expectation, so there is no evidence of a dry or strongly dewetted surface. There is one
+nanoparticle per periodic box, so true aggregation or slurry formation cannot be observed.
+The water-rich shell at low/intermediate ethanol and the ethanol-rich shell at high
+ethanol represent a wettability transition at \(\xbulk\approx0.67\); in a real slurry this
+could affect dispersion/flocculation near the crossover, but the present simulation cannot
+demonstrate aggregation. This is a hypothesis, not an observed slurry.
+
+\section{Caveats}
+
+\begin{itemize}
+\item 10\,ps per composition; first/second-half block means are stable, but
+system-to-system scatter is larger than the block error (e.g.\ the \(x=0.4\) and \(x=0.5\)
+points differ by about 0.11 in \(\Dx\)). No independent replicates.
+\item Fixed cutoff \(r_c=0.50\)\,nm; the sign of \(\Dx\) is robust for 0.40--0.60\,nm,
+but the magnitude depends on the cutoff because the boundary includes part of the second
+sub-shell.
+\item Finite box and one nanoparticle: the KB integral is not rigorous; the far-field
+reference is an internal consistency check only.
+\item Frozen silica and classical force field; cross-interactions were not independently
+benchmarked.
+\item Ethanol is larger than water, so part of the contact-layer depletion may be
+geometric/entropic rather than a purely energetic surface preference. The H-bond data and
+the persistence of water enrichment beyond the first contact layer support a real chemical
+preference, but the two contributions are not separated here.
+\item The Stage-A ReaxFF trajectories are not equilibrated (400--680\,K, low density) and
+do not distinguish water from ethanol oxygen; their order parameters are qualitative only.
+\item The six-composition \(\Delta G\) set is preliminary and unconverged; the \(x=0\)
+point is an outlier. The \(\Delta G\) correlation must not be presented as a converged
+result.
+\end{itemize}
+
+\section{Conclusion}
+
+\begin{enumerate}
+\item The hydroxylated silica nanoparticle preferentially adsorbs water from
+water--ethanol mixtures. \(\Dx<0\) at every mixture composition; the effect is significant
+from \(\xbulk=0.2\) and is consistent with ideal mixing only at \(\xbulk=0.1\).
+\item The effect is strong enough to matter: up to about 0.21 mole fraction water
+enrichment, ethanol/water ratio in the shell about 0.4 of bulk near equimolar composition,
+and a water-to-ethanol surface H-bond crossover at \(\xbulk\approx0.67\).
+\item It is a contact-layer effect (recovering by 0.5--0.6\,nm), not a thick water pool,
+and there is no evidence of a dry/desolvated surface or aggregation in the single-NP box.
+\item It does not yet explain the solvent dependence of the preliminary \(\Delta G\):
+local composition correlates less well with \(\Delta G\) than bulk composition or bulk
+dielectric constant, and the free-energy data are unconverged. The challenge does show
+that bulk polarity is not the local environment, so future converged \(\Delta G\)
+calculations should be analysed against \(\xshell\) and local composition, not only
+against bulk \(\varepsilon\).
+\end{enumerate}
+
+\vspace{0.3cm}
+\begin{flushleft}\footnotesize
+Data and scripts: \texttt{results/preferential\_solvation/} and
+\texttt{simulations/silica/stageB\_six/analyze\_preferential\_solvation.py}.
+The \(\Delta G\) values used in Table~\ref{tab:dg} are the preliminary six-composition BAR
+results; they are not converged.
+\end{flushleft}
+
+\end{document}
