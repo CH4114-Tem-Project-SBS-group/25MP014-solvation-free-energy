@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{\vspace{-1.2cm}\textbf{Stage A Challenge Analysis}\\
+\large Oxygen-site RDF, coordination and enrichment in water--ethanol mixtures}
+\author{Bhumika Chakraborty \\ Roll 25MP014 \,\textbar\, SBS Group \,\textbar\, CH4114}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.4cm}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\small
+\textbf{Status:} exploratory, non-equilibrium, finite-size analysis of the existing
+Stage-A LAMMPS ReaxFF + QEq trajectories. No Stage-B GROMACS data were used.
+No simulation was run. No original file was modified. Molecular identities were shown
+to be unreliable; all shell compositions below are \textbf{oxygen-site fractions by
+initial O parent}, not molecular mole fractions.
+\end{minipage}}
+\end{center}
+
+\section{Integrity gate: why this is an oxygen-site analysis}
+
+The preceding molecule-integrity check returned \textbf{NO-GO} for molecular RDF and
+preferential solvation. Ethanol C--C connectivity is only 28.6--57.8\% intact; water
+O--H connectivity is 60--95\% intact. The trajectories contain no ReaxFF bond orders or
+species output. Therefore:
+
+\begin{itemize}
+\item molecular \(x_{\rm EtOH}^{\rm shell}\) and molecular \(\Delta x\) are \textbf{not} reported;
+\item each solvent O is labelled by its \textbf{initial parent} (water or ethanol);
+\item all shell fractions are \textbf{oxygen-site fractions};
+\item the analysis is exploratory and does not claim molecular identity or convergence.
+\end{itemize}
+
+\section{Data and methods}
+
+\begin{flushleft}\small
+Production files: \code{cond00\_dense.data}/\code{stageA\_longer.lammpstrj};
+\code{cond01\_dense.data}/\code{cond01\_longer.lammpstrj};
+\code{cond02--09\_...data/lammpstrj}; \code{cond10\_pureEtOH.data}/\code{cond10\_retry.lammpstrj}.
+\end{flushleft}
+
+\textbf{Surface Si.} No precomputed surface list exists and the solvent is sparse.
+Surface Si was defined structurally as \textbf{Si with at least one Si--OH oxygen within
+2.0\,\AA{} at \(t=0\)}: 38 of 58 Si. The criterion is geometric, not a chemical
+surface-area definition.
+
+\textbf{O parent.} At \(t=0\), solvent O with one C neighbour within 1.65\,\AA{} is
+ethanol-parent O; solvent O with no C neighbour is water-parent O. All compositions
+reproduced the expected counts exactly (1194/0, 90/10, 80/20, 70/30, 60/40, 50/50,
+40/60, 30/70, 20/80, 10/90, 0/100), with zero ambiguous O.
+
+\textbf{RDF.} \(g(r)\) was computed per frame with minimum-image distances and normalized
+by surface-Si count, solvent-O count and frame volume. Frame mean and standard deviation
+are saved. RDFs are noisy: 10 frames (20 for cond10), 100 solvent molecules in mixtures,
+0.5\,ps production.
+
+\textbf{First shell.} Apparent peaks/minima were extracted from smoothed RDFs, but several
+minima are shallow. A common cutoff \(r_c=3.5\)\,\AA{} was used; sensitivity was tested
+at 3.0, 3.25, 3.5, 3.75, 4.0, 4.5 and 5.0\,\AA. Each solvent O was counted once via
+its minimum distance to any surface Si.
+
+\textbf{Statistics.} Frame mean and standard deviation; block error from 2 blocks of
+5 frames (4 blocks of 5 for the 20-frame cond10 run). No convergence is claimed.
+
+\section{Coordination and oxygen-site enrichment}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Composition & \(x_{\rm EtOH}\) & CN water-O & CN ethanol-O & \(x_{O,E}^{\rm shell}\) & \(\Delta x_O\) \\
+\midrule
+cond00 & 0.0 & 2.371 & 0.000 & 0.000 & +0.000 \\
+cond01 & 0.1 & 0.816 & 0.039 & 0.045 \(\pm\) 0.008 & $-0.055\pm0.008$ \\
+cond02 & 0.2 & 0.945 & 0.082 & 0.080 \(\pm\) 0.001 & $-0.120\pm0.001$ \\
+cond03 & 0.3 & 0.653 & 0.184 & 0.219 \(\pm\) 0.005 & $-0.081\pm0.005$ \\
+cond04 & 0.4 & 0.276 & 0.132 & 0.331 \(\pm\) 0.052 & $-0.069\pm0.052$ \\
+cond05 & 0.5 & 0.326 & 0.295 & 0.478 \(\pm\) 0.022 & $-0.022\pm0.022$ \\
+cond06 & 0.6 & 0.205 & 0.271 & 0.573 \(\pm\) 0.018 & $-0.027\pm0.018$ \\
+cond07 & 0.7 & 0.242 & 0.261 & 0.508 \(\pm\) 0.058 & $-0.192\pm0.058$ \\
+cond08 & 0.8 & 0.126 & 0.337 & 0.724 \(\pm\) 0.020 & $-0.076\pm0.020$ \\
+cond09 & 0.9 & 0.097 & 0.313 & 0.763 \(\pm\) 0.019 & $-0.137\pm0.019$ \\
+cond10 & 1.0 & 0.000 & 0.688 & 1.000 & +0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Per surface Si at \(r_c=3.5\)\,\AA. \(\Delta x_O<0\) means water-parent O
+enrichment (ethanol-parent O depletion). Errors are block errors; full frame standard
+deviations are in \code{coordination\_numbers.csv} and
+\code{preferential\_solvation\_summary.csv}.}
+\end{table}
+
+Every mixture has \(\Delta x_O<0\): the first-shell oxygen population is enriched in
+water-parent O. The magnitude is not smooth (from $-0.022$ at \(x=0.5\) to $-0.192$ at
+\(x=0.7\); mean $-0.087$ over the nine mixtures), and several block errors are \(\pm0.05\)--\(0.06\). The non-monotonicity is
+consistent with the short trajectory, low density, finite box and non-equilibrium state.
+At 3.0\,\AA{} several compositions switch sign; at 3.5--5.0\,\AA{} the signal is
+negative for most mixtures, but the magnitude and ordering change strongly with cutoff.
+This is an exploratory oxygen-site signal, not a molecular adsorption isotherm, and the
+small-cutoff sign change shows that it is not robust.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{rdf_Si_Owater_selected_1200.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{rdf_Si_Oethanol_selected_1200.pdf}
+\end{minipage}
+\caption{Si(surface)--O RDFs by initial O parent. Curves are lightly smoothed for
+display; raw frame-averaged data and frame standard deviations are in
+\code{rdf\_data/}. Peak heights are not directly comparable across compositions because
+the bulk O density changes strongly.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{cn_vs_bulk_1200.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{delta_x_O_vs_bulk_1200.pdf}
+\end{minipage}
+\caption{Left: first-shell O coordination per surface Si at 3.5\,\AA. Right:
+oxygen-site enrichment \(\Delta x_O\). Error bars are block errors.}
+\end{figure}
+
+\section{Hydrogen bonding}
+
+Criteria: \(D\!-\!A\le3.5\)\,\AA, \(H\!-\!A\le2.5\)\,\AA, angle
+\(D\!-\!H\!-\!A\ge120^\circ\). Counts were split by initial parent labels:
+silica OH \(\rightarrow\) water/ethanol O, water/ethanol H \(\rightarrow\) silica O,
+and water H \(\leftrightarrow\) ethanol O.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Contact type & Per-donor range over 11 compositions \\
+\midrule
+silica OH \(\rightarrow\) water O & 0.000--0.688 \\
+silica OH \(\rightarrow\) ethanol O & 0.000--0.060 \\
+water H \(\rightarrow\) silica O & 0.096--0.594 \\
+ethanol H \(\rightarrow\) silica O & 0.084--0.310 \\
+water H \(\rightarrow\) ethanol O & 0.000--0.350 \\
+ethanol H \(\rightarrow\) water O & 0.000--0.540 \\
+\bottomrule
+\end{tabular}
+\caption{Geometric H-bond contacts under initial-parent labels. These are not confirmed
+molecular H-bonds; the molecules are not intact.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{hbonds_vs_bulk_1200.pdf}
+\caption{Per-donor geometric H-bond contacts. Exploratory; labels follow the initial
+O parent and are not chemical bond assignments.}
+\end{figure}
+
+\section{Interpretation and limitations}
+
+\begin{enumerate}
+\item The molecular analysis is not defensible: ethanol C--C connectivity is only
+28.6--57.8\% intact and water O--H connectivity 60--95\%. The trajectories are
+chemically altered, hot, dilute and short.
+\item The oxygen-site fallback is complete: water-parent O is enriched in the first shell
+in every mixture, with \(\Delta x_O\) between $-0.022$ and $-0.192$.
+\item The trend is non-monotonic and not converged. Block errors reach \(\pm0.05\)--0.06;
+100 solvent molecules, 0.32--0.36\,g\,cm\(^{-3}\), 426--678\,K and 0.5\,ps do not define a
+bulk-liquid isotherm.
+\item Silica--water H-bond contacts dominate at low/intermediate ethanol;
+silica--ethanol contacts increase at high ethanol. The counts are small and noisy and do
+not prove a mechanism.
+\item No free-energy claim is made. Nothing here proves or explains the solvation
+free-energy trend; Stage B was not used.
+\end{enumerate}
+
+\section{Five-slide summary}
+
+\begin{enumerate}
+\item \textbf{Integrity gate:} Stage-A solvent molecules are not chemically intact enough
+for molecular preferential solvation (ethanol C--C 28.6--57.8\%, water O--H 60--95\%).
+\item \textbf{Fallback:} a complete oxygen-site analysis was performed instead of
+fabricating molecular mole fractions.
+\item \textbf{Surface definition:} 38 of 58 Si are hydroxylated surface Si; 3.5\,\AA{}
+first-shell cutoff; each solvent O counted once.
+\item \textbf{Main exploratory signal:} water-parent O is enriched in the first shell in
+every mixture, \(\Delta x_O=-0.02\) to \(-0.19\); the trend is non-monotonic and not
+converged.
+\item \textbf{Limitations:} 0.5\,ps, 10 frames, 426--678\,K, 0.32--0.36\,g\,cm\(^{-3}\),
+100 solvent molecules, no bond orders; preliminary only, no free-energy proof.
+\end{enumerate}
+
+\section*{Files}
+
+\begin{flushleft}\small
+\code{rdf\_data/}, \code{rdf\_peaks\_minima.csv}, \code{coordination\_numbers.csv},
+\code{cutoff\_sensitivity.csv}, \code{preferential\_solvation\_summary.csv},
+\code{hbonds\_framewise.csv}, \code{hbond\_summary.csv}, \code{surface\_si.csv},
+\code{molecular\_integrity\_report.txt}, \code{molecular\_integrity\_summary.csv},
+\code{stageA\_challenge\_analysis.py}, RDF/CN/\(\Delta x_O\)/H-bond plots,
+\code{analysis\_report.md}.
+\end{flushleft}
+
+\vspace{0.2cm}
+\begin{flushleft}\footnotesize
+No original Stage-A file was modified. Stage-B GROMACS data were not used. Geometric
+connectivity is not a substitute for ReaxFF bond orders; the absence of saved
+bond-order/species output is the main technical limitation.
+\end{flushleft}
+
+\end{document}
