@@ -1,0 +1,388 @@
+# =============================================================================
+#  fe_silica_solvation.lmp  --  25MP014 "Solvation Free Energy", complete
+#  workflow in ONE LAMMPS input.
+#
+#  Solute : hydroxylated amorphous SiO2 nanoparticle (Si58 O146 H60, r = 10.4 A),
+#           ClayFF charges/LJ, held rigid at the box centre (Ben-Naim standard state:
+#           solute at a fixed position, so no translational/rotational correction).
+#  Solvent: SPC/E water + TraPPE-UA ethanol, mole fraction x_EtOH = comp/10.
+#  Method : alchemical decoupling of the particle from the solvent, NVT at the
+#           NPT-equilibrated volume, 33 lambda windows (80 ps each)
+#             w = 0..Ns-1        fully coupled (lq = 1, lv = 1); trajectory written
+#             w = Ns..Ns+Nq-1    charges off   lq = 0.9 ... 0        (lv = 1)
+#             w = Ns+Nq..        LJ off        lv = (19/20)^1.5 ... 0 (lq = 0, soft core)
+#           In every window eight 'compute fep' perturbations are sampled:
+#             charge leg : lq -> previous, next, lq+dl, lq-dl
+#             vdW leg    : lv -> previous, next, lv+dl, lv-dl
+#           giving finite-difference TI, FEP (both directions) and BAR from one run.
+#           Only particle-solvent interactions are switched off; particle-particle
+#           pairs are excluded (rigid body) and the remaining particle-particle
+#           k-space energy, which scales as lq^2, is measured exactly in vacuum at
+#           the end (PARAM Cvac) and removed by the analysis.
+#
+#  usage (run inside an empty directory, one directory per composition):
+#     mpirun -np 8 lmp -in fe_silica_solvation.lmp -var comp 3 -var inp <inputs dir>
+#  resume after an interruption (tools/run_comp.sh does this automatically):
+#     mpirun -np 8 lmp -log none -in fe_silica_solvation.lmp -var comp 3 \
+#                     -var inp <inputs dir> -var resume restart.job.a
+#  outputs: log.lammps, stageA.data, traj.lammpstrj (coupled windows),
+#           fep_wNN.dat (one per window), vacuum.dat, restart.job.a/b
+#  units real: kcal/mol, Angstrom, fs, K, atm
+# =============================================================================
+
+# ---------------------------------------------------------------- parameters
+variable    comp    index 0           # 0..10 -> x_EtOH = comp/10
+variable    inp     index ../../../simulations/fe_lammps/inputs
+variable    resume  index none
+variable    T       index 300.0       # K
+variable    P       index 1.0         # atm
+variable    Ltgt    index 40.0        # A, target box edge used to size the solvent
+variable    Nw      index 40000       # steps per lambda window   (80 ps)
+variable    Neq     index 8000        # equilibration at the start of each window (16 ps)
+variable    Ns      index 3           # coupled windows (also write the trajectory)
+variable    Nq      index 10          # charge windows   lq = 1 - k/Nq
+variable    Nv      index 20          # vdW windows      lv = ((Nv - j)/Nv)^pv
+variable    pv      index 1.5         # vdW schedule exponent (>1: dense near lv = 0, cavity region)
+variable    dl      index 0.002       # finite-difference step for TI
+variable    nsamp   index 200         # fep sampling interval (0.4 ps)
+variable    ndump   index 400         # trajectory interval (0.8 ps)
+variable    nrst    index 20000       # checkpoint interval (40 ps); multiple of nsamp
+variable    nthermo index 5000
+variable    Ndef    index 10000       # 20 ps compression of the inserted solvent
+variable    Nnpt    index 50000       # 100 ps NPT (pass 1, P = 1 atm) to measure the rigid-particle virial
+variable    Nnpt2   index 25000       # 50 ps NPT at the corrected target pressure before averaging
+variable    Navg    index 50000       # 100 ps NPT averaging of the box edge (corrected pressure)
+variable    Nnvt    index 10000       # 20 ps NVT at the averaged volume
+variable    gew     index 0.30        # 1/A, Ewald splitting (fixed so vacuum = solvent)
+variable    rc      index 10.0        # A, LJ and real-space Coulomb cut-off
+variable    wmax    index 999         # last window of this run   (split a composition into chains)
+variable    wfirst  index 0           # first window of this run  (chains run in parallel)
+variable    Npre    index 10000       # extra equilibration before the first window of a chain (20 ps)
+variable    sA      index stageA.data # equilibrated system; if it exists stage A is skipped
+
+variable    restarted equal is_file(${resume})
+if "${restarted} == 1" then "log log.lammps append"
+
+variable    xE      equal ${comp}/10.0
+variable    seed    equal 4114000+137*${comp}
+variable    Nwin    equal ${Ns}+${Nq}+${Nv}
+variable    wlast   equal ternary(${Nwin}-1<${wmax},${Nwin}-1,${wmax})
+
+# --------------------------------------------- force-field constants (ClayFF etc.)
+# charges (e)
+variable    q1 equal  2.100     # Si  (ClayFF st)
+variable    q2 equal -1.050     # Ob  (ClayFF ob, bridging)
+variable    q3 equal -0.950     # Oh  (ClayFF oh, silanol)
+variable    q4 equal  0.425     # Hh  (ClayFF ho)
+# LJ epsilon (kcal/mol) and sigma (A); sigma = 1 is a dummy for sites without LJ
+variable    e1  equal 1.8405e-6
+variable    s1  equal 3.30203
+variable    e2  equal 0.1554
+variable    s2  equal 3.16556
+variable    e3  equal 0.1554
+variable    s3  equal 3.16556
+variable    e4  equal 0.0
+variable    s4  equal 1.0
+variable    e5  equal 0.1553     # OW  SPC/E
+variable    s5  equal 3.166
+variable    e6  equal 0.0        # HW
+variable    s6  equal 1.0
+variable    e7  equal 0.19475    # CH3 TraPPE  (98 K)
+variable    s7  equal 3.75
+variable    e8  equal 0.09141    # CH2 TraPPE  (46 K)
+variable    s8  equal 3.95
+variable    e9  equal 0.18481    # O   TraPPE  (93 K)
+variable    s9  equal 3.02
+variable    e10 equal 0.0        # H   TraPPE
+variable    s10 equal 1.0
+
+# ---------------------------------------------------------------- system
+units       real
+atom_style  full
+boundary    p p p
+variable    haveA equal is_file(${sA})
+if "${restarted} == 0" then "jump SELF fresh"
+read_restart ${resume}
+print       "RESUME from ${resume} at step $(step)"
+jump        SELF forcefield
+
+label       fresh
+if "${haveA} == 1" then "jump SELF readA"
+print       "STAGE A: build  comp=${comp}  x_EtOH=${xE}"
+read_data   ${inp}/silica_np_clayff.data extra/bond/per/atom 3 extra/angle/per/atom 3 &
+            extra/dihedral/per/atom 3 extra/special/per/atom 8
+# solvent count sized for a box of edge Ltgt (ideal-mixing molar volumes at 300 K)
+variable    vW    equal 29.93                          # A^3 per SPC/E molecule
+variable    vE    equal 97.45                          # A^3 per TraPPE ethanol
+variable    Vnp   equal 4.0/3.0*PI*11.5^3              # A^3 excluded by the particle
+variable    Nmol  equal round((${Ltgt}^3-v_Vnp)/(v_xE*v_vE+(1.0-v_xE)*v_vW))
+variable    nE    equal round(v_xE*v_Nmol)
+variable    nW    equal v_Nmol-v_nE
+variable    h0    equal 0.5*${Ltgt}*1.22               # insert at ~55 % of liquid density
+change_box  all x final -${h0} ${h0} y final -${h0} ${h0} z final -${h0} ${h0} units box
+molecule    wat ${inp}/water_spce.mol
+molecule    eth ${inp}/ethanol_trappe.mol
+region      outnp sphere 0 0 0 12.5 side out units box
+if "${nE} > 0" then "create_atoms 0 random ${nE} $(v_seed+1) outnp mol eth $(v_seed+2) overlap 2.0 maxtry 1000"
+if "${nW} > 0" then "create_atoms 0 random ${nW} $(v_seed+3) outnp mol wat $(v_seed+4) overlap 2.0 maxtry 1000"
+
+jump        SELF forcefield
+label       readA
+print       "STAGE A skipped: reading the equilibrated system ${sA}"
+read_data   ${sA} extra/bond/per/atom 3 extra/angle/per/atom 3 extra/dihedral/per/atom 3 extra/special/per/atom 8
+label       forcefield
+# ---------------------------------------------------------------- force field
+group       np   type 1 2 3 4
+group       solv subtract all np
+group       wat  type 5 6
+group       eth  type 7 8 9 10
+variable    nEins equal count(eth)/4
+variable    nWins equal count(wat)/3
+print       "PARAM nW = ${nWins}  nE = ${nEins}  natoms = $(atoms)"
+
+pair_style  lj/cut/coul/long/soft 1 0.5 10.0 ${rc}      # n, alpha_LJ, alpha_C, cut-off
+pair_modify mix arithmetic tail yes
+kspace_style pppm 1.0e-5
+pair_coeff  1 1   ${e1}  ${s1}  1.0
+pair_coeff  2 2   ${e2}  ${s2}  1.0
+pair_coeff  3 3   ${e3}  ${s3}  1.0
+pair_coeff  4 4   ${e4}  ${s4}  1.0
+pair_coeff  5 5   ${e5}  ${s5}  1.0
+pair_coeff  6 6   ${e6}  ${s6}  1.0
+pair_coeff  7 7   ${e7}  ${s7}  1.0
+pair_coeff  8 8   ${e8}  ${s8}  1.0
+pair_coeff  9 9   ${e9}  ${s9}  1.0
+pair_coeff  10 10 ${e10} ${s10} 1.0
+bond_style  harmonic
+bond_coeff  1 554.1349 1.000         # OW-HW   (constrained)
+bond_coeff  2 300.0    1.540         # CH3-CH2
+bond_coeff  3 300.0    1.430         # CH2-O
+bond_coeff  4 553.0    0.945         # O-H     (constrained)
+angle_style harmonic
+angle_coeff 1 45.7696  109.47        # HW-OW-HW (constrained)
+angle_coeff 2 50.08    109.47        # CH3-CH2-O   TraPPE 50400 K/2
+angle_coeff 3 55.04    108.50        # CH2-O-H     TraPPE 55400 K/2
+dihedral_style opls
+dihedral_coeff 1 0.8339 -0.11593 0.74691 0.0    # TraPPE CH3-CH2-O-H (2*c_n)
+special_bonds lj/coul 0.0 0.0 0.0
+
+neighbor    2.0 bin
+neigh_modify every 1 delay 0 check yes exclude group np np one 4000 page 400000
+# the particle is rigid: it is never integrated (no fix acts on it)
+compute     TS solv temp
+thermo_style custom step time c_TS press pe ke evdwl ecoul elong etail density lx
+thermo_modify temp TS flush yes
+thermo      ${nthermo}
+timestep    2.0
+
+if "${restarted} == 1" then "jump SELF production"
+if "${haveA} == 1" then "jump SELF production"
+
+# ---------------------------------------------------- stage A: equilibration
+# particle-solvent pairs written explicitly (needed so lambda can be switched)
+variable    i loop 4
+label       pci
+variable    j loop 5 10
+label       pcj
+variable    eij equal sqrt(v_e${i}*v_e${j})
+variable    sij equal 0.5*(v_s${i}+v_s${j})
+pair_coeff  ${i} ${j} ${eij} ${sij} 1.0
+next        j
+jump        SELF pcj
+next        i
+jump        SELF pci
+
+print       "PARAM inserted nW = ${nWins} (target ${nW})  nE = ${nEins} (target ${nE})"
+fix         FRZ np setforce 0.0 0.0 0.0   # keep the particle fixed during minimisation
+min_style   cg
+minimize    1.0e-4 1.0e-6 2000 20000
+unfix       FRZ
+reset_timestep 0
+velocity    solv create ${T} ${seed} mom yes rot no dist gaussian
+fix         SHK solv shake 1.0e-5 200 0 b 1 4 a 1
+variable    h1 equal 0.5*${Ltgt}
+fix         NVT solv nvt temp ${T} ${T} 100.0
+fix         DEF solv deform 1 x final -${h1} ${h1} y final -${h1} ${h1} z final -${h1} ${h1} remap x
+print       "STAGE A: compression to L = ${Ltgt} A"
+run         ${Ndef}
+unfix       DEF
+unfix       NVT
+# NPT with a Berendsen barostat acting on the solvent only (dilate partial) and the
+# Nose-Hoover thermostat; (fix npt with a frozen solute and partial dilation heats the
+# solvent by 20-40 K and gives too large a box).  The rigid particle is held by a
+# constraint whose forces do no work, so its atoms must not enter the virial:
+#   P_true = P_lammps - sum_particle(r.F)/(3V)   ->   target P_lammps = P + <dPnp>
+fix         NVT solv nvt temp ${T} ${T} 100.0
+fix         BP solv press/berendsen iso ${P} ${P} 1000.0 modulus 15000 dilate partial
+fix_modify  BP temp TS
+variable    rf atom x*fx+y*fy+z*fz
+compute     RF np reduce sum v_rf
+variable    dPnp equal c_RF/(3.0*vol)*68568.415
+fix         ADP all ave/time 100 1 100 v_dPnp ave running start $(step+100:%.0f)
+print       "STAGE A: NPT pass 1 (P = ${P} atm), measuring the rigid-particle virial"
+run         ${Nnpt}
+variable    Ptgt equal $(v_P+f_ADP)
+print       "PARAM dPnp = $(f_ADP) atm  ->  barostat target ${Ptgt} atm (true solvent pressure ${P} atm)"
+unfix       ADP
+unfix       BP
+fix         BP solv press/berendsen iso ${Ptgt} ${Ptgt} 1000.0 modulus 15000 dilate partial
+fix_modify  BP temp TS
+print       "STAGE A: NPT pass 2 at the corrected target"
+run         ${Nnpt2}
+variable    lxv equal lx
+variable    ptrue equal c_thermo_press-v_dPnp
+fix         AVL all ave/time 100 1 100 v_lxv v_ptrue v_dPnp c_TS ave running start $(step+100:%.0f)
+print       "STAGE A: NPT box averaging"
+run         ${Navg}
+variable    Lbox equal $(f_AVL[1])
+print       "PARAM Lbox = ${Lbox} A  (NPT average; <P_true> = $(f_AVL[2]) atm, <dPnp> = $(f_AVL[3]) atm, <T> = $(f_AVL[4]) K)"
+if "${Lbox} < 10.0" then "print 'ERROR: NPT box average failed'" "quit 1"
+unfix       AVL
+unfix       BP
+variable    hb equal 0.5*${Lbox}
+change_box  solv x final -${hb} ${hb} y final -${hb} ${hb} z final -${hb} ${hb} remap units box
+fix         NVT solv nvt temp ${T} ${T} 100.0
+print       "STAGE A: NVT at the averaged volume"
+run         ${Nnvt}
+write_data  stageA.data nocoeff
+reset_timestep 0
+print       "STAGE A done: Lbox = ${Lbox} A  density = $(density) g/cm3"
+
+# ---------------------------------------------------- stage B: lambda windows
+label       production
+variable    Lnow equal lx
+variable    mesh equal 6*ceil(${Lnow}/5.8)
+kspace_modify gewald ${gew} mesh ${mesh} ${mesh} ${mesh} order 5
+print       "PARAM kspace gewald = ${gew}  mesh = ${mesh}^3  L = ${Lnow}"
+fix         SHK solv shake 1.0e-5 200 0 b 1 4 a 1
+fix         NVT solv nvt temp ${T} ${T} 100.0
+restart     ${nrst} restart.job.a restart.job.b
+variable    bal index 1
+if "${bal} == 1" then "balance 1.05 shift xyz 20 1.02"
+variable    pe  equal pe
+variable    tsv equal c_TS
+
+# a chain that starts at window wfirst > 0 begins Npre steps before it (extra equilibration)
+if "${restarted} == 0 && ${wfirst} > 0" then "reset_timestep $(v_wfirst*v_Nw-v_Npre:%.0f)"
+variable    w0 equal $(ternary(floor(step/v_Nw)<v_wfirst,v_wfirst,floor(step/v_Nw)))
+print       "STAGE B: windows ${w0} .. ${wlast}  (Nw = ${Nw} steps)"
+if "${w0} > ${wlast}" then "jump SELF vacuum"
+if "${w0} < ${Ns}" then "dump TRJ all custom ${ndump} traj.lammpstrj id mol type x y z" "dump_modify TRJ sort id format float %.3f"
+if "${w0} < ${Ns} && ${restarted} == 1" then "dump_modify TRJ append yes"
+
+variable    w loop ${w0} ${wlast}
+label       window
+if "${w} == ${Ns} && ${w0} < ${Ns}" then "undump TRJ"
+# --- lambda values of this window and its neighbours
+variable    k    equal $(ternary(v_w<v_Ns,0,ternary(v_w-v_Ns+1<v_Nq,v_w-v_Ns+1,v_Nq)))
+variable    j    equal $(ternary(v_w-(v_Ns+v_Nq-1)>0,v_w-(v_Ns+v_Nq-1),0))
+variable    lq   equal $(1.0-v_k/v_Nq)
+variable    lqp  equal $(1.0-ternary(v_k>0,v_k-1,0)/v_Nq)
+variable    lqn  equal $(1.0-ternary(v_k<v_Nq,v_k+1,v_Nq)/v_Nq)
+variable    lqh  equal $(ternary(v_lq+v_dl<1.0,v_lq+v_dl,1.0))
+variable    lql  equal $(ternary(v_lq-v_dl>0.0,v_lq-v_dl,0.0))
+variable    lv   equal $(((v_Nv-v_j)/v_Nv)^v_pv)
+variable    lvp  equal $(((v_Nv-ternary(v_j>0,v_j-1,0))/v_Nv)^v_pv)
+variable    lvn  equal $(((v_Nv-ternary(v_j<v_Nv,v_j+1,v_Nv))/v_Nv)^v_pv)
+variable    lvh  equal $(ternary(v_lv+v_dl<1.0,v_lv+v_dl,1.0))
+variable    lvl  equal $(ternary(v_lv-v_dl>0.0,v_lv-v_dl,0.0))
+variable    wv   equal v_w
+variable    wz   format wv %02.0f
+# --- set the state: particle charges and particle-solvent lambda
+set         type 1 charge $(v_q1*v_lq)
+set         type 2 charge $(v_q2*v_lq)
+set         type 3 charge $(v_q3*v_lq)
+set         type 4 charge $(v_q4*v_lq)
+variable    i loop 4
+label       pwi
+variable    j2 loop 5 10
+label       pwj
+variable    eij equal sqrt(v_e${i}*v_e${j2})
+variable    sij equal 0.5*(v_s${i}+v_s${j2})
+pair_coeff  ${i} ${j2} ${eij} ${sij} ${lv}
+next        j2
+jump        SELF pwj
+next        i
+jump        SELF pwi
+# --- perturbations (compute fep adds the delta to the current value)
+variable    cp1 equal v_q1*(v_lqp-v_lq)
+variable    cp2 equal v_q2*(v_lqp-v_lq)
+variable    cp3 equal v_q3*(v_lqp-v_lq)
+variable    cp4 equal v_q4*(v_lqp-v_lq)
+variable    cn1 equal v_q1*(v_lqn-v_lq)
+variable    cn2 equal v_q2*(v_lqn-v_lq)
+variable    cn3 equal v_q3*(v_lqn-v_lq)
+variable    cn4 equal v_q4*(v_lqn-v_lq)
+variable    ch1 equal v_q1*(v_lqh-v_lq)
+variable    ch2 equal v_q2*(v_lqh-v_lq)
+variable    ch3 equal v_q3*(v_lqh-v_lq)
+variable    ch4 equal v_q4*(v_lqh-v_lq)
+variable    cl1 equal v_q1*(v_lql-v_lq)
+variable    cl2 equal v_q2*(v_lql-v_lq)
+variable    cl3 equal v_q3*(v_lql-v_lq)
+variable    cl4 equal v_q4*(v_lql-v_lq)
+variable    dvp equal v_lvp-v_lv
+variable    dvn equal v_lvn-v_lv
+variable    dvh equal v_lvh-v_lv
+variable    dvl equal v_lvl-v_lv
+compute     FQP all fep ${T} atom charge 1 v_cp1 atom charge 2 v_cp2 atom charge 3 v_cp3 atom charge 4 v_cp4
+compute     FQN all fep ${T} atom charge 1 v_cn1 atom charge 2 v_cn2 atom charge 3 v_cn3 atom charge 4 v_cn4
+compute     FQH all fep ${T} atom charge 1 v_ch1 atom charge 2 v_ch2 atom charge 3 v_ch3 atom charge 4 v_ch4
+compute     FQL all fep ${T} atom charge 1 v_cl1 atom charge 2 v_cl2 atom charge 3 v_cl3 atom charge 4 v_cl4
+compute     FVP all fep ${T} pair lj/cut/coul/long/soft lambda 1*4 5*10 v_dvp tail yes
+compute     FVN all fep ${T} pair lj/cut/coul/long/soft lambda 1*4 5*10 v_dvn tail yes
+compute     FVH all fep ${T} pair lj/cut/coul/long/soft lambda 1*4 5*10 v_dvh tail yes
+compute     FVL all fep ${T} pair lj/cut/coul/long/soft lambda 1*4 5*10 v_dvl tail yes
+variable    ws equal $(v_w*v_Nw+v_Neq)
+variable    fmode string file
+if "${restarted} == 1 && ${w} == ${w0}" then "variable fmode string append"
+print       "# w ${w} lq ${lq} lqp ${lqp} lqn ${lqn} lqh ${lqh} lql ${lql} lv ${lv} lvp ${lvp} lvn ${lvn} lvh ${lvh} lvl ${lvl} T ${T} comp ${comp} start ${ws} Nw ${Nw}" ${fmode} fep_w${wz}.dat screen no
+fix         FOUT all ave/time ${nsamp} 1 ${nsamp} c_FQP[1] c_FQN[1] c_FQH[1] c_FQL[1] &
+            c_FVP[1] c_FVN[1] c_FVH[1] c_FVL[1] v_pe v_tsv start ${ws} &
+            append fep_w${wz}.dat format " %.10g" &
+            title1 "# step dU_q_prev dU_q_next dU_q_hi dU_q_lo dU_v_prev dU_v_next dU_v_hi dU_v_lo pe temp   (kcal/mol, K)" &
+            title2 "#"
+print       "WINDOW ${w} start: lq = ${lq}  lv = ${lv}  (production from step ${ws})"
+run         $((v_w+1)*v_Nw:%.0f) upto
+print       "WINDOW ${w} done at step $(step)"
+unfix       FOUT
+uncompute   FQP
+uncompute   FQN
+uncompute   FQH
+uncompute   FQL
+uncompute   FVP
+uncompute   FVN
+uncompute   FVH
+uncompute   FVL
+next        w
+jump        SELF window
+
+# ---------------------------------------- vacuum: particle-particle k-space term
+label       vacuum
+print       "STAGE C: vacuum reference of the rigid particle"
+restart     0
+unfix       SHK
+unfix       NVT
+thermo_modify temp thermo_temp
+delete_atoms group solv mol yes bond yes
+variable    Lnow equal lx
+variable    mesh equal 6*ceil(${Lnow}/5.8)
+kspace_modify gewald ${gew} mesh ${mesh} ${mesh} ${mesh} order 5
+thermo_style custom step pe evdwl ecoul elong etail
+set         type 1 charge ${q1}
+set         type 2 charge ${q2}
+set         type 3 charge ${q3}
+set         type 4 charge ${q4}
+run         0
+variable    Evac1 equal $(pe)
+set         type 1 charge 0.0
+set         type 2 charge 0.0
+set         type 3 charge 0.0
+set         type 4 charge 0.0
+run         0
+variable    Evac0 equal $(pe)
+variable    Cvac equal $(v_Evac1-v_Evac0)
+print       "PARAM Cvac = ${Cvac} kcal/mol  (E(lq=1) - E(lq=0), rigid particle alone, same box and PPPM)"
+print       "# Evac(lq=1) Evac(lq=0) Cvac  [kcal/mol]  L = ${Lnow} A  gewald = ${gew}  mesh = ${mesh}" file vacuum.dat
+print       "${Evac1} ${Evac0} ${Cvac}" append vacuum.dat
+print       "DONE comp ${comp}"

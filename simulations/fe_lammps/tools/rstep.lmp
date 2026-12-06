@@ -1,0 +1,4 @@
+# prints the timestep stored in a restart file:  lmp -in rstep.lmp -var f restart.job.a
+variable f index restart.job.a
+read_restart ${f}
+print "RSTEP $(step)" file rstep.out screen no

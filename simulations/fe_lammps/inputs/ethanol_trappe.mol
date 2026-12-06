@@ -1,0 +1,50 @@
+# TraPPE-UA ethanol (Chen, Potoff & Siepmann, J. Phys. Chem. B 105, 3093 (2001)); trans geometry
+# types: 7 CH3  8 CH2  9 O  10 H   (charges 0, +0.265, -0.700, +0.435)
+
+4 atoms
+3 bonds
+2 angles
+1 dihedrals
+
+Coords
+
+1 -1.629535 -0.670114 -0.000000
+2 -0.089535 -0.670114 -0.000000
+3 0.387103 0.678113 -0.000000
+4 1.331967 0.662115 0.000000
+
+Types
+
+1 7
+2 8
+3 9
+4 10
+
+Charges
+
+1 0.000
+2 0.265
+3 -0.700
+4 0.435
+
+Masses
+
+1 15.035
+2 14.027
+3 15.999
+4 1.008
+
+Bonds
+
+1 2 1 2
+2 3 2 3
+3 4 3 4
+
+Angles
+
+1 2 1 2 3
+2 3 2 3 4
+
+Dihedrals
+
+1 1 1 2 3 4
