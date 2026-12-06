@@ -1,0 +1,126 @@
+condition,x_ethanol,filename,size_bytes,role,production
+cond00_purewater,0.0,cond00_dense.data,342595,production topology/coordinates,True
+cond00_purewater,0.0,cond00_purewater.data,50496,alternative topology/coordinates,False
+cond00_purewater,0.0,cond00_purewater.final.data,88164,smoke-test write_data output (10-step smoke run; not production),False
+cond00_purewater,0.0,cond00_purewater.lammpstrj,54194,alternative/smoke trajectory,False
+cond00_purewater,0.0,equil.log,6303,alternative/smoke log,False
+cond00_purewater,0.0,ffield.reax,22143,ReaxFF force field,False
+cond00_purewater,0.0,in.cond00_purewater,740,alternative/smoke input,False
+cond00_purewater,0.0,in.equil,468,alternative/smoke input,False
+cond00_purewater,0.0,in.stageA,497,alternative/smoke input,False
+cond00_purewater,0.0,in.stageA_converge,660,alternative/smoke input,False
+cond00_purewater,0.0,in.stageA_long,732,alternative/smoke input,False
+cond00_purewater,0.0,in.stageA_longer,659,production input,True
+cond00_purewater,0.0,run_smoke.sh,223,smoke-test runner,False
+cond00_purewater,0.0,smoke.log,5959,alternative/smoke log,False
+cond00_purewater,0.0,stageA.log,6922,alternative/smoke log,False
+cond00_purewater,0.0,stageA_converge.lammpstrj,1248058,alternative/smoke trajectory,False
+cond00_purewater,0.0,stageA_converge.log,13312,alternative/smoke log,False
+cond00_purewater,0.0,stageA_long.lammpstrj,249739,alternative/smoke trajectory,False
+cond00_purewater,0.0,stageA_long.log,10436,alternative/smoke log,False
+cond00_purewater,0.0,stageA_longer.lammpstrj,1248407,production trajectory,True
+cond00_purewater,0.0,stageA_longer.log,13313,production log,True
+cond01_EtOH1H2O9,0.1,cond01_EtOH1H2O9.data,55836,alternative topology/coordinates,False
+cond01_EtOH1H2O9,0.1,cond01_EtOH1H2O9.final.data,97541,smoke-test write_data output (10-step smoke run; not production),False
+cond01_EtOH1H2O9,0.1,cond01_EtOH1H2O9.lammpstrj,39881,alternative/smoke trajectory,False
+cond01_EtOH1H2O9,0.1,cond01_dense.data,55836,production topology/coordinates,True
+cond01_EtOH1H2O9,0.1,cond01_longer.lammpstrj,199553,production trajectory,True
+cond01_EtOH1H2O9,0.1,cond01_longer.log,13305,production log,True
+cond01_EtOH1H2O9,0.1,ffield.reax,22143,ReaxFF force field,False
+cond01_EtOH1H2O9,0.1,in.cond01_EtOH1H2O9,740,alternative/smoke input,False
+cond01_EtOH1H2O9,0.1,in.cond01_converge,659,production input,True
+cond01_EtOH1H2O9,0.1,run_smoke.sh,223,smoke-test runner,False
+cond01_EtOH1H2O9,0.1,smoke.log,5959,alternative/smoke log,False
+cond02_EtOH2H2O8,0.2,autoconv.log,13310,production log,True
+cond02_EtOH2H2O8,0.2,autoconv.stdout,12375,run stdout,False
+cond02_EtOH2H2O8,0.2,cond02_EtOH2H2O8.data,61176,production topology/coordinates,True
+cond02_EtOH2H2O8,0.2,cond02_EtOH2H2O8.final.data,106906,smoke-test write_data output (10-step smoke run; not production),False
+cond02_EtOH2H2O8,0.2,cond02_EtOH2H2O8.lammpstrj,218651,production trajectory,True
+cond02_EtOH2H2O8,0.2,ffield.reax,22143,ReaxFF force field,False
+cond02_EtOH2H2O8,0.2,in.autoconv,664,production input,True
+cond02_EtOH2H2O8,0.2,in.cond02_EtOH2H2O8,740,alternative/smoke input,False
+cond02_EtOH2H2O8,0.2,run_smoke.sh,223,smoke-test runner,False
+cond02_EtOH2H2O8,0.2,smoke.log,5958,alternative/smoke log,False
+cond03_EtOH3H2O7,0.3,autoconv.log,13309,production log,True
+cond03_EtOH3H2O7,0.3,autoconv.stdout,12373,run stdout,False
+cond03_EtOH3H2O7,0.3,cond03_EtOH3H2O7.data,66516,production topology/coordinates,True
+cond03_EtOH3H2O7,0.3,cond03_EtOH3H2O7.final.data,116216,smoke-test write_data output (10-step smoke run; not production),False
+cond03_EtOH3H2O7,0.3,cond03_EtOH3H2O7.lammpstrj,237652,production trajectory,True
+cond03_EtOH3H2O7,0.3,ffield.reax,22143,ReaxFF force field,False
+cond03_EtOH3H2O7,0.3,in.autoconv,664,production input,True
+cond03_EtOH3H2O7,0.3,in.cond03_EtOH3H2O7,740,alternative/smoke input,False
+cond03_EtOH3H2O7,0.3,run_smoke.sh,223,smoke-test runner,False
+cond03_EtOH3H2O7,0.3,smoke.log,5960,alternative/smoke log,False
+cond04_EtOH4H2O6,0.4,autoconv.log,13308,production log,True
+cond04_EtOH4H2O6,0.4,autoconv.stdout,12372,run stdout,False
+cond04_EtOH4H2O6,0.4,cond04_EtOH4H2O6.data,71856,production topology/coordinates,True
+cond04_EtOH4H2O6,0.4,cond04_EtOH4H2O6.final.data,125427,smoke-test write_data output (10-step smoke run; not production),False
+cond04_EtOH4H2O6,0.4,cond04_EtOH4H2O6.lammpstrj,256520,production trajectory,True
+cond04_EtOH4H2O6,0.4,ffield.reax,22143,ReaxFF force field,False
+cond04_EtOH4H2O6,0.4,in.autoconv,664,production input,True
+cond04_EtOH4H2O6,0.4,in.cond04_EtOH4H2O6,740,alternative/smoke input,False
+cond04_EtOH4H2O6,0.4,run_smoke.sh,223,smoke-test runner,False
+cond04_EtOH4H2O6,0.4,smoke.log,5960,alternative/smoke log,False
+cond05_EtOH5H2O5,0.5,autoconv.log,13306,production log,True
+cond05_EtOH5H2O5,0.5,autoconv.stdout,12370,run stdout,False
+cond05_EtOH5H2O5,0.5,cond05_EtOH5H2O5.data,77196,production topology/coordinates,True
+cond05_EtOH5H2O5,0.5,cond05_EtOH5H2O5.final.data,134888,smoke-test write_data output (10-step smoke run; not production),False
+cond05_EtOH5H2O5,0.5,cond05_EtOH5H2O5.lammpstrj,275528,production trajectory,True
+cond05_EtOH5H2O5,0.5,ffield.reax,22143,ReaxFF force field,False
+cond05_EtOH5H2O5,0.5,in.autoconv,664,production input,True
+cond05_EtOH5H2O5,0.5,in.cond05_EtOH5H2O5,740,alternative/smoke input,False
+cond05_EtOH5H2O5,0.5,run_smoke.sh,223,smoke-test runner,False
+cond05_EtOH5H2O5,0.5,smoke.log,5952,alternative/smoke log,False
+cond06_EtOH6H2O4,0.6,autoconv.log,13306,production log,True
+cond06_EtOH6H2O4,0.6,autoconv.stdout,12370,run stdout,False
+cond06_EtOH6H2O4,0.6,cond06_EtOH6H2O4.data,82536,production topology/coordinates,True
+cond06_EtOH6H2O4,0.6,cond06_EtOH6H2O4.final.data,144182,smoke-test write_data output (10-step smoke run; not production),False
+cond06_EtOH6H2O4,0.6,cond06_EtOH6H2O4.lammpstrj,294592,production trajectory,True
+cond06_EtOH6H2O4,0.6,ffield.reax,22143,ReaxFF force field,False
+cond06_EtOH6H2O4,0.6,in.autoconv,664,production input,True
+cond06_EtOH6H2O4,0.6,in.cond06_EtOH6H2O4,740,alternative/smoke input,False
+cond06_EtOH6H2O4,0.6,run_smoke.sh,223,smoke-test runner,False
+cond06_EtOH6H2O4,0.6,smoke.log,5960,alternative/smoke log,False
+cond07_EtOH7H2O3,0.7,autoconv.log,13305,production log,True
+cond07_EtOH7H2O3,0.7,autoconv.stdout,12369,run stdout,False
+cond07_EtOH7H2O3,0.7,cond07_EtOH7H2O3.data,87876,production topology/coordinates,True
+cond07_EtOH7H2O3,0.7,cond07_EtOH7H2O3.final.data,153398,smoke-test write_data output (10-step smoke run; not production),False
+cond07_EtOH7H2O3,0.7,cond07_EtOH7H2O3.lammpstrj,313550,production trajectory,True
+cond07_EtOH7H2O3,0.7,ffield.reax,22143,ReaxFF force field,False
+cond07_EtOH7H2O3,0.7,in.autoconv,664,production input,True
+cond07_EtOH7H2O3,0.7,in.cond07_EtOH7H2O3,740,alternative/smoke input,False
+cond07_EtOH7H2O3,0.7,run_smoke.sh,223,smoke-test runner,False
+cond07_EtOH7H2O3,0.7,smoke.log,5957,alternative/smoke log,False
+cond08_EtOH8H2O2,0.8,autoconv.log,13316,production log,True
+cond08_EtOH8H2O2,0.8,autoconv.stdout,12381,run stdout,False
+cond08_EtOH8H2O2,0.8,cond08_EtOH8H2O2.data,93217,production topology/coordinates,True
+cond08_EtOH8H2O2,0.8,cond08_EtOH8H2O2.final.data,163022,smoke-test write_data output (10-step smoke run; not production),False
+cond08_EtOH8H2O2,0.8,cond08_EtOH8H2O2.lammpstrj,333228,production trajectory,True
+cond08_EtOH8H2O2,0.8,ffield.reax,22143,ReaxFF force field,False
+cond08_EtOH8H2O2,0.8,in.autoconv,664,production input,True
+cond08_EtOH8H2O2,0.8,in.cond08_EtOH8H2O2,740,alternative/smoke input,False
+cond08_EtOH8H2O2,0.8,run_smoke.sh,223,smoke-test runner,False
+cond08_EtOH8H2O2,0.8,smoke.log,5962,alternative/smoke log,False
+cond09_EtOH9H2O1,0.9,autoconv.log,13313,production log,True
+cond09_EtOH9H2O1,0.9,autoconv.stdout,11207,run stdout,False
+cond09_EtOH9H2O1,0.9,cond09_EtOH9H2O1.data,98557,production topology/coordinates,True
+cond09_EtOH9H2O1,0.9,cond09_EtOH9H2O1.final.data,172403,smoke-test write_data output (10-step smoke run; not production),False
+cond09_EtOH9H2O1,0.9,cond09_EtOH9H2O1.lammpstrj,352827,production trajectory,True
+cond09_EtOH9H2O1,0.9,ffield.reax,22143,ReaxFF force field,False
+cond09_EtOH9H2O1,0.9,in.autoconv,664,production input,True
+cond09_EtOH9H2O1,0.9,in.cond09_EtOH9H2O1,740,alternative/smoke input,False
+cond09_EtOH9H2O1,0.9,run_smoke.sh,223,smoke-test runner,False
+cond09_EtOH9H2O1,0.9,smoke.log,5961,alternative/smoke log,False
+cond10_pureEtOH,1.0,autoconv.log,13314,alternative/smoke log,False
+cond10_pureEtOH,1.0,autoconv.stdout,12380,run stdout,False
+cond10_pureEtOH,1.0,cond10_pureEtOH.data,103897,production topology/coordinates,True
+cond10_pureEtOH,1.0,cond10_pureEtOH.final.data,181787,smoke-test write_data output (10-step smoke run; not production),False
+cond10_pureEtOH,1.0,cond10_pureEtOH.lammpstrj,277204,alternative/smoke trajectory,False
+cond10_pureEtOH,1.0,cond10_retry.lammpstrj,744535,production trajectory,True
+cond10_pureEtOH,1.0,cond10_retry.log,19184,production log,True
+cond10_pureEtOH,1.0,ffield.reax,22143,ReaxFF force field,False
+cond10_pureEtOH,1.0,in.autoconv,662,alternative/smoke input,False
+cond10_pureEtOH,1.0,in.cond10_pureEtOH,735,alternative/smoke input,False
+cond10_pureEtOH,1.0,in.retry,682,production input,True
+cond10_pureEtOH,1.0,run_smoke.sh,221,smoke-test runner,False
+cond10_pureEtOH,1.0,smoke.log,5953,alternative/smoke log,False

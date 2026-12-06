@@ -1,0 +1,17 @@
+condition,x_ethanol,file,frames,atoms,t_first,t_last,box_A,production,valid,note
+cond00_purewater,0.0,cond00_purewater.lammpstrj,3,564,45,55,34.00x34.00x34.00,False,True,
+cond00_purewater,0.0,stageA_converge.lammpstrj,10,3846,8200,10000,31.35x31.35x31.35,False,True,
+cond00_purewater,0.0,stageA_long.lammpstrj,2,3846,4200,4400,31.83x31.83x31.83,False,True,
+cond00_purewater,0.0,stageA_longer.lammpstrj,10,3846,20500,25000,29.46x29.46x29.46,True,True,
+cond01_EtOH1H2O9,0.1,cond01_EtOH1H2O9.lammpstrj,2,624,20,25,34.00x34.00x34.00,False,True,
+cond01_EtOH1H2O9,0.1,cond01_longer.lammpstrj,10,624,20500,25000,30.11x30.11x30.11,True,True,
+cond02_EtOH2H2O8,0.2,cond02_EtOH2H2O8.lammpstrj,10,684,20500,25000,29.52x29.52x29.52,True,True,
+cond03_EtOH3H2O7,0.3,cond03_EtOH3H2O7.lammpstrj,10,744,20500,25000,30.92x30.92x30.92,True,True,
+cond04_EtOH4H2O6,0.4,cond04_EtOH4H2O6.lammpstrj,10,804,20500,25000,31.78x31.78x31.78,True,True,
+cond05_EtOH5H2O5,0.5,cond05_EtOH5H2O5.lammpstrj,10,864,20500,25000,31.51x31.51x31.51,True,True,
+cond06_EtOH6H2O4,0.6,cond06_EtOH6H2O4.lammpstrj,10,924,20500,25000,31.83x31.83x31.83,True,True,
+cond07_EtOH7H2O3,0.7,cond07_EtOH7H2O3.lammpstrj,10,984,20500,25000,32.81x32.81x32.81,True,True,
+cond08_EtOH8H2O2,0.8,cond08_EtOH8H2O2.lammpstrj,10,1044,20500,25000,33.54x33.54x33.54,True,True,
+cond09_EtOH9H2O1,0.9,cond09_EtOH9H2O1.lammpstrj,10,1104,20500,25000,33.57x33.57x33.57,True,True,
+cond10_pureEtOH,1.0,cond10_pureEtOH.lammpstrj,10,1164,20500,25000,33.63x33.63x33.63,False,False,autoconv.log ends with NaN; do not use
+cond10_pureEtOH,1.0,cond10_retry.lammpstrj,20,1164,40500,50000,31.96x31.96x31.96,True,True,

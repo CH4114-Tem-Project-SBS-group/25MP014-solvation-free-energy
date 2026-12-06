@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{\vspace{-1.2cm}\textbf{Stage A Challenge Part --- Feasibility Report}\\
+\large Solvation of a Silica Nanoparticle in Water--Ethanol Mixtures}
+\author{Bhumika Chakraborty \\ Roll 25MP014 \,\textbar\, SBS Group \,\textbar\, CH4114}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.4cm}
+
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}
+\small
+\textbf{Status:} read-only inspection complete. No RDF, coordination-number,
+hydrogen-bond or trajectory calculation was run. No simulation was started.
+No original Stage-A file was modified.
+\end{minipage}}
+\end{center}
+
+\section*{0. Bottom line}
+
+\begin{itemize}
+\item All \textbf{11 Stage-A compositions} exist as completed LAMMPS runs and have a production trajectory.
+\item The production trajectories contain only \code{id type element x y z}. There are \textbf{no molecule IDs, no bonds, no bond orders, no charges, and no species output}.
+\item Atom types are only \textbf{Si / O / H / C}. Water O and ethanol O are both type \textbf{2}; water H and ethanol H are both type \textbf{3}. There is no \code{OW}/\code{OA} typing.
+\item The first \textbf{264 atoms are exactly the silica nanoparticle} in every data file: \textbf{58 Si, 146 O, 60 H}. Solvent atoms have IDs \(>264\). Silica atoms can therefore be excluded from solvent selections by atom ID.
+\item Every mixture contains exactly \textbf{100 solvent molecules} in an initial 34\,\AA{} box (production NPT box 29.5--33.6\,\AA): 10--100 ethanol and 90--0 water. Pure water (\code{cond00}) is different: 1194 water molecules and a dense system.
+\item Mixture densities are only \textbf{0.32--0.36\,g\,cm\(^{-3}\)}, temperatures are \textbf{426--678\,K}, and production is only \textbf{0.5\,ps / 10 frames}. These are not bulk-liquid equilibrium conditions.
+\item \textbf{Chemical integrity is not proven.} No species/bond-order output exists. Existing order parameters show low four-coordinate Si fractions and short Si--H/O--H contacts in the mixtures. The pure-ethanol \code{autoconv} run ended in \code{NaN}; only the retry is usable.
+\item \textbf{Feasibility:} separate RDFs, coordination numbers, \(\Delta x\) and H-bonding are \textbf{conditional} on reconstructing solvent labels and proving they survive. If labels break, the honest fallback is \textbf{oxygen-site fractions}, not molecular mole fractions.
+\end{itemize}
+
+\clearpage
+\section{Recommended production set}
+
+Base directory: \code{simulations/silica/runs/conditions/<condition>/}\\[2pt]
+Initial data box: 34\,\AA; production NPT box: 29.5--33.6\,\AA.
+
+\begin{table}[H]
+\centering
+\tiny
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Condition & \(x_{\rm EtOH}\) & Production data & Production trajectory & Solvent & EtOH & H\(_2\)O & \(T\) (K) & \(\rho\) \\
+\midrule
+cond00 & 0.0 & \code{cond00\_dense.data} & \code{stageA\_longer.lammpstrj} & 1194 & 0 & 1194 & 307.96 & 1.4631 \\
+cond01 & 0.1 & \code{cond01\_dense.data} & \code{cond01\_longer.lammpstrj} & 100 & 10 & 90 & 425.73 & 0.3275 \\
+cond02 & 0.2 & \code{cond02\_EtOH2H2O8.data} & \code{cond02\_EtOH2H2O8.lammpstrj} & 100 & 20 & 80 & 521.95 & 0.3563 \\
+cond03 & 0.3 & \code{cond03\_EtOH3H2O7.data} & \code{cond03\_EtOH3H2O7.lammpstrj} & 100 & 30 & 70 & 591.01 & 0.3336 \\
+cond04 & 0.4 & \code{cond04\_EtOH4H2O6.data} & \code{cond04\_EtOH4H2O6.lammpstrj} & 100 & 40 & 60 & 546.16 & 0.3249 \\
+cond05 & 0.5 & \code{cond05\_EtOH5H2O5.data} & \code{cond05\_EtOH5H2O5.lammpstrj} & 100 & 50 & 50 & 660.15 & 0.3448 \\
+cond06 & 0.6 & \code{cond06\_EtOH6H2O4.data} & \code{cond06\_EtOH6H2O4.lammpstrj} & 100 & 60 & 40 & 615.21 & 0.3551 \\
+cond07 & 0.7 & \code{cond07\_EtOH7H2O3.data} & \code{cond07\_EtOH7H2O3.lammpstrj} & 100 & 70 & 30 & 677.94 & 0.3407 \\
+cond08 & 0.8 & \code{cond08\_EtOH8H2O2.data} & \code{cond08\_EtOH8H2O2.lammpstrj} & 100 & 80 & 20 & 643.21 & 0.3363 \\
+cond09 & 0.9 & \code{cond09\_EtOH9H2O1.data} & \code{cond09\_EtOH9H2O1.lammpstrj} & 100 & 90 & 10 & 605.06 & 0.3450 \\
+cond10 & 1.0 & \code{cond10\_pureEtOH.data} & \code{cond10\_retry.lammpstrj} & 100 & 100 & 0 & 519.67 & 0.4033 \\
+\bottomrule
+\end{tabular}
+\caption{Production data and trajectory per composition. Logs: \code{stageA\_longer.log} (cond00), \code{cond01\_longer.log} (cond01), \code{autoconv.log} (cond02--09), \code{cond10\_retry.log} (cond10). Inputs: \code{in.stageA\_longer}, \code{in.cond01\_converge}, \code{in.autoconv}, \code{in.retry}.}
+\end{table}
+
+\section{All trajectory files found}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Condition & Trajectory & Frames & Atoms & Status \\
+\midrule
+cond00 & \code{cond00\_purewater.lammpstrj} & 3 & 564 & smoke test; not production \\
+cond00 & \code{stageA\_converge.lammpstrj} & 10 & 3846 & shorter alternative \\
+cond00 & \code{stageA\_long.lammpstrj} & 2 & 3846 & short alternative \\
+cond00 & \code{stageA\_longer.lammpstrj} & 10 & 3846 & \textbf{production} \\
+cond01 & \code{cond01\_EtOH1H2O9.lammpstrj} & 2 & 624 & smoke test \\
+cond01 & \code{cond01\_longer.lammpstrj} & 10 & 624 & \textbf{production} \\
+cond02--09 & \code{condXX\_...lammpstrj} & 10 & 684--1104 & \textbf{production} \\
+cond10 & \code{cond10\_pureEtOH.lammpstrj} & 10 & 1164 & \textbf{invalid} (NaN) \\
+cond10 & \code{cond10\_retry.lammpstrj} & 20 & 1164 & \textbf{production} \\
+\bottomrule
+\end{tabular}
+\caption{All 16 trajectory files. The full list is in \code{trajectory\_inventory.csv}.}
+\end{table}
+
+\section{Atom-type mapping and topology}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Type & Element & Mass (amu) & Present in \\
+\midrule
+1 & Si & 28.0855 & silica nanoparticle \\
+2 & O & 15.9994 & silica O, water O, ethanol O \\
+3 & H & 1.008 & silica OH H, water H, ethanol H \\
+4 & C & 12.011 & ethanol only \\
+\bottomrule
+\end{tabular}
+\caption{Every production input uses \code{pair\_coeff * * ffield.reax Si O H C}.}
+\end{table}
+
+All production data files use \code{Atoms \# charge} with columns
+\code{id type q x y z}; \(q=0.0\) initially. There are \textbf{no Bonds,
+Angles, Dihedrals or Velocities} sections. The first 264 atoms are the
+nanoparticle in all 11 files: 58 Si, 146 O, 60 H. Solvent atoms are IDs
+\(>264\).
+
+The dump header is exactly \code{ITEM: ATOMS id type element x y z}. No
+\code{q}, \code{mol}, \code{bond} or species column is present. There is no
+\code{fix reaxff/species} or \code{fix reaxff/bonds} in any input or log.
+
+\section{Feasibility of analyses A--F}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.8cm}p{2.2cm}p{6.4cm}p{4.4cm}@{}}
+\toprule
+Analysis & Feasibility & Reason & Requirement \\
+\midrule
+A. Separate RDFs Si(surface)--O(water), Si(surface)--O(ethanol) &
+Conditional &
+No OW/OA types, no molecule IDs, no bonds; labels must come from C--O connectivity; surface Si needs a geometric definition. &
+Static label build + per-frame integrity; else O-site RDFs. \\
+B. First peaks/minima and shell cutoffs &
+Conditional / weak &
+10 frames / 0.5 ps, high \(T\), low density; noisy RDFs and poorly defined minima. &
+All frames, wide bins, cutoff sensitivity 0.40--0.60\,nm. \\
+C. Water/ethanol O coordination &
+Conditional &
+Possible after labels; count each molecule once; large statistical uncertainty. &
+Molecule IDs; block averages; frame scatter. \\
+D. Preferential solvation \(\Delta x\) &
+Conditional &
+Bulk composition known exactly (100 molecules); shell composition needs intact labels; finite box is not a bulk reservoir. &
+If labels fail, report O-site fractions; state finite-size/density limitation. \\
+E. H-bonding &
+Conditional &
+Donors/acceptors assignable after labels, but no bond orders and only 0.5\,ps; lifetimes not meaningful. &
+Static/occupancy counts only; per-frame averages. \\
+F. Block averages, uncertainties, cutoff sensitivity &
+Limited &
+10 frames (20 for cond10); only 2--4 blocks; no replicates; not equilibrated. &
+Report block and frame scatter; label exploratory, not converged. \\
+\bottomrule
+\end{tabular}
+\caption{Feasibility table.}
+\end{table}
+
+\section{Missing information and obstacles}
+
+\begin{enumerate}
+\item No molecule IDs or bonds; \code{atom\_style charge} stores only \code{id type q x y z}.
+\item No water/ethanol oxygen distinction; both are type 2.
+\item No ReaxFF bond orders or species output.
+\item No charges in the production trajectory; \code{.final.data} charges are from 10-step smoke tests.
+\item Low density / finite box: 100 solvent molecules in an initial 34\,\AA{} box (production NPT box 29.5--33.6\,\AA); 0.32--0.36\,g\,cm\(^{-3}\).
+\item High temperature: 426--678\,K; all mixtures fail the existing convergence screen.
+\item Very short production: 0.5\,ps and 10 frames (20 for cond10).
+\item Possible reactions / framework changes: low Si4 fraction, elongated O--H, short Si--H contacts.
+\item No precomputed surface-Si list.
+\item Existing RDFs are total \(g_{\rm SiO}\), \(g_{\rm OO}\), \(g_{\rm OH}\), \(g_{\rm SiH}\); the O selection includes silica O. The \(g_{\rm SiO}\) peak at \(\sim\)1.64\,\AA{} is the silica Si--O bond, not the solvation shell.
+\item Existing \code{condXX\_analysis.json} files all say \code{"condition": "cond00\_purewater"}; use the filename and numeric fields, not the label.
+\item \code{cond10\_pureEtOH.lammpstrj} is invalid (NaN); use \code{cond10\_retry.lammpstrj}.
+\item No independent replicates.
+\end{enumerate}
+
+\section{Recommended workflow}
+
+\begin{enumerate}
+\item \textbf{Freeze the file set.} Use only the production data/trajectory in Table 1.
+\item \textbf{Build static solvent labels at \(t=0\):} silica IDs 1--264; solvent O IDs \(>264\); ethanol O = O with a C neighbour within \(\sim\)1.7\,\AA; water O = O with no C neighbour; H labels from O--H \(\sim\)1.2\,\AA. Ethanol C = type 4, two per molecule.
+\item \textbf{Define surface Si geometrically.} Do not use all 58 Si blindly. Document the criterion and the number selected.
+\item \textbf{Per-frame integrity check.} For every frame, check that each labeled ethanol O retains a C neighbour, each water O retains no C neighbour and two H neighbours, and flag any class change. Check silica Si--O coordination separately.
+\item \textbf{Go/no-go:} \(\ge95\%\) intact $\rightarrow$ proceed; 80--95\% $\rightarrow$ proceed with flagged molecules and sensitivity; \(<80\%\) $\rightarrow$ report O-site fractions only.
+\item \textbf{Separate RDFs:} Si(surface)--O(water), Si(surface)--O(ethanol), all frames, same box/minimum image.
+\item \textbf{First shell:} first peak/minimum; cutoff sensitivity 0.40--0.60\,nm; count each molecule once through its O.
+\item \textbf{Coordination and \(\Delta x\):} CN\(_{\rm water}\), CN\(_{\rm ethanol}\), \(x_{\rm bulk}\), \(x_{\rm shell}\), \(\Delta x=x_{\rm shell}-x_{\rm bulk}\); block averages and frame scatter.
+\item \textbf{H-bonding:} silica OH--water O, silica OH--ethanol O, water H--silica O, ethanol H--silica O, water--ethanol; report definitions and per-frame averages.
+\item \textbf{Report limitations:} high \(T\), low density, 0.5\,ps, finite box, no bond orders, force field unvalidated. Do not compare to Stage B or claim a free-energy link.
+\end{enumerate}
+
+\section{Exact files for subsequent calculations}
+
+Base directory: \code{simulations/silica/runs/conditions/<condition>/}\\[2pt]
+Initial data box: 34\,\AA; production NPT box: 29.5--33.6\,\AA.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & Data & Trajectory & Log / input \\
+\midrule
+cond00 & \code{cond00\_dense.data} & \code{stageA\_longer.lammpstrj} & \code{stageA\_longer.log} / \code{in.stageA\_longer} \\
+cond01 & \code{cond01\_dense.data} & \code{cond01\_longer.lammpstrj} & \code{cond01\_longer.log} / \code{in.cond01\_converge} \\
+cond02 & \code{cond02\_EtOH2H2O8.data} & \code{cond02\_EtOH2H2O8.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond03 & \code{cond03\_EtOH3H2O7.data} & \code{cond03\_EtOH3H2O7.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond04 & \code{cond04\_EtOH4H2O6.data} & \code{cond04\_EtOH4H2O6.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond05 & \code{cond05\_EtOH5H2O5.data} & \code{cond05\_EtOH5H2O5.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond06 & \code{cond06\_EtOH6H2O4.data} & \code{cond06\_EtOH6H2O4.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond07 & \code{cond07\_EtOH7H2O3.data} & \code{cond07\_EtOH7H2O3.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond08 & \code{cond08\_EtOH8H2O2.data} & \code{cond08\_EtOH8H2O2.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond09 & \code{cond09\_EtOH9H2O1.data} & \code{cond09\_EtOH9H2O1.lammpstrj} & \code{autoconv.log} / \code{in.autoconv} \\
+cond10 & \code{cond10\_pureEtOH.data} & \code{cond10\_retry.lammpstrj} & \code{cond10\_retry.log} / \code{in.retry} \\
+\bottomrule
+\end{tabular}
+\caption{Exact production files. Full repo-relative paths are in \code{recommended\_stageA\_files.csv}.}
+\end{table}
+
+\section{Next analysis step}
+
+\textbf{Do not start with RDFs.} First implement a read-only
+\textbf{solvent-label and integrity check}: build labels at \(t=0\) from
+C--O and O--H connectivity, then check their survival in every production
+frame. Only if the intact fraction is acceptable should the separate
+Si--O(water)/Si--O(ethanol) RDFs and \(\Delta x\) be computed. If water and
+ethanol are not intact, a molecular \(x_{\rm EtOH}^{\rm shell}\) would be a
+fabricated quantity; the correct output is then oxygen-site fractions.
+
+\vspace{0.2cm}
+\begin{flushleft}\footnotesize
+Inventory files: \code{file\_inventory.csv}, \code{data\_inventory.csv},
+\code{trajectory\_inventory.csv}, \code{recommended\_stageA\_files.csv},
+\code{analysis\_feasibility.csv}. Generated read-only by
+\code{build\_inventory.py}. No Stage-A file was modified.
+\end{flushleft}
+
+\end{document}

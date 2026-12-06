@@ -1,0 +1,12 @@
+condition,x_ethanol,file,atoms,box_A,Si,O,H,C,bonds,velocities,first264,np_ids_1_264,section
+cond00_purewater,0.0,cond00_dense.data,3846,34.00x34.00x34.00,58,1340,2448,0,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond01_EtOH1H2O9,0.1,cond01_dense.data,624,34.00x34.00x34.00,58,246,300,20,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond02_EtOH2H2O8,0.2,cond02_EtOH2H2O8.data,684,34.00x34.00x34.00,58,246,340,40,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond03_EtOH3H2O7,0.3,cond03_EtOH3H2O7.data,744,34.00x34.00x34.00,58,246,380,60,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond04_EtOH4H2O6,0.4,cond04_EtOH4H2O6.data,804,34.00x34.00x34.00,58,246,420,80,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond05_EtOH5H2O5,0.5,cond05_EtOH5H2O5.data,864,34.00x34.00x34.00,58,246,460,100,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond06_EtOH6H2O4,0.6,cond06_EtOH6H2O4.data,924,34.00x34.00x34.00,58,246,500,120,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond07_EtOH7H2O3,0.7,cond07_EtOH7H2O3.data,984,34.00x34.00x34.00,58,246,540,140,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond08_EtOH8H2O2,0.8,cond08_EtOH8H2O2.data,1044,34.00x34.00x34.00,58,246,580,160,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond09_EtOH9H2O1,0.9,cond09_EtOH9H2O1.data,1104,34.00x34.00x34.00,58,246,620,180,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
+cond10_pureEtOH,1.0,cond10_pureEtOH.data,1164,34.00x34.00x34.00,58,246,660,200,False,False,"{2: 146, 1: 58, 3: 60}",True,Atoms # charge (id type q x y z)
