@@ -1,0 +1,66 @@
+% !TEX program = pdflatex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{owl}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{graphicx}\usepackage{amsmath}
+\graphicspath{{figures/}}
+\title{Silica--Solvent Interaction Free Energy\\across Water--Ethanol Compositions}
+\subtitle{Preliminary 6-composition classical TI}
+\author{Bhumika Chakraborty}
+\institute{Roll 25MP014 \,\textbar\, SBS Group \,\textbar\, CH4114}
+\date{December 2026}
+\newcommand{\fig}[2][width=\linewidth]{\includegraphics[#1]{#2}}
+\begin{document}
+{\setbeamertemplate{footline}{}\setbeamercolor{background canvas}{bg=owlDeep}\setbeamercolor{normal text}{fg=owlCream}
+\begin{frame}[plain]\titlepage\end{frame}}
+
+\begin{frame}{Method}
+  \small
+  \textbf{System:} frozen ClayFF-like silica NP; SPC/E water; OPLS-AA ethanol.\\[3pt]
+  \textbf{Ensemble:} NVT, \textbf{v-rescale thermostat, 300 K}; PME; 1 fs.\\[3pt]
+  \textbf{Alchemy:} 11 $\lambda$ windows; only silica--solvent nonbonded interactions scaled;
+  silica internal and solvent--solvent unchanged; soft-core LJ.\\[3pt]
+  \textbf{Estimator:} BAR. Sign: $\Delta G_{\rm dec}=G_1-G_0$; plotted $\Delta G_{\rm solv}=-\Delta G_{\rm dec}$.\\[3pt]
+  \textbf{Sampling:} 1 ps equilibration + 3 ps production per window.
+  \begin{block}{Status}
+    \scriptsize Preliminary. Short sampling; endpoint under-resolved; not converged.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Interaction free energy vs solvent polarity}
+  \centering
+  \fig[width=0.92\linewidth,height=0.66\textheight,keepaspectratio]{dg_vs_polarity_1200.pdf}\\[-2pt]
+  {\scriptsize Preliminary; 0\% point is an outlier and is not interpreted as physics.}
+\end{frame}
+
+\begin{frame}{Surface coordination, RDFs and dispersion}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \fig[width=\linewidth,height=0.40\textheight,keepaspectratio]{cn_vs_composition_1200.pdf}\\
+      {\scriptsize Si--O$_{water}$ falls; Si--O$_{ethanol}$ rises slightly.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \fig[width=\linewidth,height=0.40\textheight,keepaspectratio]{rdf_six_1200.pdf}\\
+      {\scriptsize RDFs for the six compositions.}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \centering\small
+  Water depletion at high EtOH $\rightarrow$ dispersion proxy collapses; one NP per box, so no true slurry aggregation.
+\end{frame}
+
+\begin{frame}{Conclusions (preliminary)}
+  \begin{itemize}
+    \item A preliminary $\Delta G_{\rm solv}$ curve vs EtOH fraction/dielectric constant was produced.
+    \item From 20--80\% EtOH, solvation becomes more negative as polarity decreases;
+          the 0\% point is an outlier and is not treated as physics.
+    \item The surface switches from water-wetted to ethanol-wetted; hydration shell collapses.
+    \item No true slurry aggregation is possible in a single-NP periodic box; the dispersion proxy
+          indicates a flocculation risk at high EtOH.
+    \item \textbf{Not converged}: short sampling, endpoint issue, no MBAR. Results are preliminary.
+  \end{itemize}
+  \vspace{0.2cm}
+  \centering\small\color{owlSage}Thank you.
+\end{frame}
+\end{document}
